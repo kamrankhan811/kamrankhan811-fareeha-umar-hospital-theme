@@ -1,0 +1,32 @@
+<?php
+/**
+ * Template Name: Appointment
+ *
+ * @package FUH
+ */
+
+get_header();
+while ( have_posts() ) :
+	the_post();
+	get_template_part( 'template-parts/page-hero' );
+	?>
+	<div class="section">
+		<div class="container appt-grid">
+			<div class="appt-copy">
+				<div class="entry-content"><?php the_content(); ?></div>
+				<div class="side-card">
+					<h2><?php echo fuh_icon( 'clock', 22 ); // phpcs:ignore ?> <?php esc_html_e( 'OPD Timings', 'fuh' ); ?></h2>
+					<p><strong><?php echo esc_html( fuh_mod( 'opd_hours' ) ); ?></strong><br><?php echo esc_html( fuh_mod( 'opd_days' ) ); ?><br><?php echo esc_html( fuh_mod( 'opd_closed' ) ); ?></p>
+				</div>
+				<div class="side-card emergency-card">
+					<h2><?php echo fuh_icon( 'heart-pulse', 22 ); // phpcs:ignore ?> <?php esc_html_e( 'Emergency?', 'fuh' ); ?></h2>
+					<p><?php esc_html_e( 'Do not wait for an online reply. Call the hospital now or Rescue 1122 for an ambulance.', 'fuh' ); ?></p>
+					<a class="btn btn-pink" href="<?php echo esc_url( fuh_tel( fuh_mod( 'phone_primary' ) ) ); ?>"><?php echo fuh_icon( 'phone', 18 ); // phpcs:ignore ?> <?php echo esc_html( fuh_mod( 'phone_primary' ) ); ?></a>
+				</div>
+			</div>
+			<div><?php get_template_part( 'template-parts/appointment-form' ); ?></div>
+		</div>
+	</div>
+	<?php
+endwhile;
+get_footer();

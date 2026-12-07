@@ -1,0 +1,44 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.5/theme.json",
+	"version": 2,
+	"settings": {
+		"appearanceTools": true,
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"palette": [
+				{ "slug": "rose-pink", "color": "#D81159", "name": "Primary Rose Pink" },
+				{ "slug": "soft-pink", "color": "#FCE4EC", "name": "Soft Pink" },
+				{ "slug": "blush-white", "color": "#FFF5F8", "name": "Blush White" },
+				{ "slug": "royal-blue", "color": "#103B73", "name": "Deep Royal Blue" },
+				{ "slug": "medical-blue", "color": "#0866B5", "name": "Medical Blue" },
+				{ "slug": "white", "color": "#FFFFFF", "name": "Pure White" },
+				{ "slug": "charcoal", "color": "#263238", "name": "Charcoal" }
+			]
+		},
+		"layout": { "contentSize": "780px", "wideSize": "1200px" },
+		"typography": {
+			"fontFamilies": [
+				{ "slug": "heading", "name": "Poppins", "fontFamily": "Poppins, \"Segoe UI\", system-ui, sans-serif" },
+				{ "slug": "body", "name": "Poppins", "fontFamily": "Poppins, \"Segoe UI\", system-ui, sans-serif" },
+				{ "slug": "urdu", "name": "Noto Nastaliq Urdu", "fontFamily": "\"Noto Nastaliq Urdu\", serif" }
+			],
+			"fontSizes": [
+				{ "slug": "small", "size": "14px", "name": "Small" },
+				{ "slug": "medium", "size": "16px", "name": "Body" },
+				{ "slug": "large", "size": "22px", "name": "Card heading" },
+				{ "slug": "x-large", "size": "36px", "name": "Section heading" },
+				{ "slug": "xx-large", "size": "52px", "name": "Hero heading" }
+			]
+		}
+	},
+	"styles": {
+		"color": { "background": "#FFFFFF", "text": "#263238" },
+		"typography": { "fontFamily": "var(--wp--preset--font-family--body)", "fontSize": "16px", "lineHeight": "1.7" },
+		"elements": {
+			"heading": { "color": { "text": "#103B73" }, "typography": { "fontFamily": "var(--wp--preset--font-family--heading)" } },
+			"link": { "color": { "text": "#0866B5" } },
+			"button": { "color": { "background": "#D81159", "text": "#FFFFFF" }, "border": { "radius": "999px" }, "typography": { "fontFamily": "var(--wp--preset--font-family--body)", "fontWeight": "600" } }
+		}
+	}
+}
