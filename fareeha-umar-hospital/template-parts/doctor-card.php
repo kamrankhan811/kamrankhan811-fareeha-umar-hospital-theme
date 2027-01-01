@@ -8,6 +8,7 @@
 $fuh_doc   = $args['post'];
 $fuh_badge = get_post_meta( $fuh_doc->ID, '_fuh_role_label', true );
 $fuh_desig = get_post_meta( $fuh_doc->ID, '_fuh_designation', true );
+$fuh_quals = get_post_meta( $fuh_doc->ID, '_fuh_qualifications', true );
 ?>
 <article class="doctor-card reveal">
 	<a class="doctor-photo" href="<?php echo esc_url( get_permalink( $fuh_doc ) ); ?>" tabindex="-1" aria-hidden="true">
@@ -20,10 +21,10 @@ $fuh_desig = get_post_meta( $fuh_doc->ID, '_fuh_designation', true );
 		?>
 	</a>
 	<div class="doctor-info">
-		<?php if ( $fuh_badge ) : ?>
-		<span class="badge"><?php echo esc_html( $fuh_badge ); ?></span>
+		<h3><a href="<?php echo esc_url( get_permalink( $fuh_doc ) ); ?>"><?php echo esc_html( get_the_title( $fuh_doc ) ); ?></a><?php if ( $fuh_badge ) : ?> <span class="role-tag">(<?php echo esc_html( $fuh_badge ); ?>)</span><?php endif; ?></h3>
+		<?php if ( $fuh_quals ) : ?>
+		<p class="quals"><?php echo esc_html( $fuh_quals ); ?></p>
 		<?php endif; ?>
-		<h3><a href="<?php echo esc_url( get_permalink( $fuh_doc ) ); ?>"><?php echo esc_html( get_the_title( $fuh_doc ) ); ?></a></h3>
 		<?php if ( $fuh_desig ) : ?>
 		<p class="designation"><?php echo esc_html( $fuh_desig ); ?></p>
 		<?php endif; ?>

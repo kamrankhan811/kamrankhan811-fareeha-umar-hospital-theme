@@ -200,6 +200,9 @@ function fuh_schema_hospital() {
 	if ( $same ) {
 		$data['sameAs'] = $same;
 	}
+	if ( fuh_mod( 'phc_licence' ) ) {
+		$data['identifier'] = array( '@type' => 'PropertyValue', 'propertyID' => 'PHC Licence', 'value' => fuh_mod( 'phc_licence' ) );
+	}
 	return $data;
 }
 
@@ -243,7 +246,7 @@ function fuh_schema_graph() {
 		if ( has_post_thumbnail( $id ) ) {
 			$doc['image'] = get_the_post_thumbnail_url( $id, 'large' );
 		}
-		$spec = get_post_meta( $id, '_fuh_designation', true );
+		$spec = implode( ', ', array_filter( array( get_post_meta( $id, '_fuh_qualifications', true ), get_post_meta( $id, '_fuh_designation', true ) ) ) );
 		if ( $spec ) {
 			$doc['description'] = $spec;
 		}
@@ -359,6 +362,9 @@ function fuh_llms_txt() {
 	}
 	$out[] = '- Hospital: open 24/7 for emergency and inpatient care';
 	$out[] = '- OPD: ' . fuh_mod( 'opd_days' ) . ', ' . fuh_mod( 'opd_hours' ) . ( fuh_mod( 'opd_closed' ) ? ' (' . fuh_mod( 'opd_closed' ) . ')' : '' );
+	if ( fuh_mod( 'phc_licence' ) ) {
+		$out[] = '- Punjab Healthcare Commission (PHC) licence: ' . fuh_mod( 'phc_licence' );
+	}
 	$out[] = '- Book an appointment: ' . home_url( '/appointment/' );
 	$sections = array(
 		'Pages'    => get_pages( array( 'sort_column' => 'menu_order' ) ),
@@ -373,6 +379,9 @@ function fuh_llms_txt() {
 		$out[] = '## ' . $label;
 		foreach ( $items as $item ) {
 			$desc  = html_entity_decode( wp_strip_all_tags( get_the_excerpt( $item ) ), ENT_QUOTES, 'UTF-8' );
+			if ( 'fuh_doctor' === $item->post_type ) {
+				$desc = implode( ', ', array_filter( array( get_post_meta( $item->ID, '_fuh_role_label', true ), get_post_meta( $item->ID, '_fuh_qualifications', true ), get_post_meta( $item->ID, '_fuh_designation', true ) ) ) );
+			}
 			$out[] = '- [' . html_entity_decode( get_the_title( $item ), ENT_QUOTES, 'UTF-8' ) . '](' . get_permalink( $item ) . ')' . ( $desc ? ': ' . $desc : '' );
 		}
 	}

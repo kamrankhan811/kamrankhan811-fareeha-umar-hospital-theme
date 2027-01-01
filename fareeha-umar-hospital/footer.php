@@ -28,6 +28,9 @@ $fuh_host  = wp_parse_url( home_url(), PHP_URL_HOST );
 			</div>
 			<?php endif; ?>
 			<p><?php echo esc_html( fuh_mod( 'footer_about' ) ); ?></p>
+			<?php if ( fuh_mod( 'phc_licence' ) ) : ?>
+			<p class="footer-licence"><?php echo fuh_icon( 'shield-check', 18 ); // phpcs:ignore ?> <?php echo esc_html( sprintf( /* translators: %s: licence number */ __( 'PHC Licence: %s', 'fuh' ), fuh_mod( 'phc_licence' ) ) ); ?></p>
+			<?php endif; ?>
 		</div>
 
 		<div>

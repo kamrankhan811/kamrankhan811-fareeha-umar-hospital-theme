@@ -95,6 +95,7 @@ function fuh_customizer_schema() {
 			__( 'Footer settings', 'fuh' ),
 			array(
 				'footer_about' => array( 'Short description', 'textarea' ),
+				'phc_licence'  => array( 'PHC licence number', 'text' ),
 				'copyright'    => array( 'Copyright line', 'text', '{year} is replaced with the current year.' ),
 				'disclaimer'   => array( 'Medical disclaimer', 'textarea' ),
 			),

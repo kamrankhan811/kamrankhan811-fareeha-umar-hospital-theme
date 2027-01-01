@@ -31,8 +31,8 @@ while ( have_posts() ) :
 				<?php endif; ?>
 			</aside>
 			<article class="entry-content">
-				<?php if ( $fuh_m( 'role_label' ) ) : ?>
-				<span class="badge"><?php echo esc_html( $fuh_m( 'role_label' ) ); ?></span>
+				<?php if ( $fuh_m( 'qualifications' ) ) : ?>
+				<p class="quals"><?php echo esc_html( $fuh_m( 'qualifications' ) ); ?></p>
 				<?php endif; ?>
 				<?php if ( $fuh_m( 'designation' ) ) : ?>
 				<p class="lead"><?php echo esc_html( $fuh_m( 'designation' ) ); ?></p>
@@ -41,7 +41,6 @@ while ( have_posts() ) :
 					<?php
 					$fuh_facts = array(
 						'specialty'      => __( 'Specialty', 'fuh' ),
-						'qualifications' => __( 'Qualifications', 'fuh' ),
 						'pmdc'           => __( 'PMDC registration', 'fuh' ),
 						'timings'        => __( 'Consultation timings', 'fuh' ),
 					);

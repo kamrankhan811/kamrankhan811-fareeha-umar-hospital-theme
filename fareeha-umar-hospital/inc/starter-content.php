@@ -88,7 +88,7 @@ function fuh_starter_pages() {
 <h2>Our mission</h2>
 <p>To make appropriate healthcare easier to access for women, mothers and families through patient-focused services, clear communication and professional clinical care.</p>
 <h2>Hospital licensing and standards</h2>
-<p>Fareeha Umar Hospital &amp; Maternity Home is registered with the Punjab Healthcare Commission (PHC). Licence number: <strong>[add PHC licence number]</strong>.</p>',
+<p>Fareeha Umar Hospital &amp; Maternity Home is registered with the Punjab Healthcare Commission (PHC). Licence number: <strong>RL No. 2062367060</strong>.</p>',
 			'About Us | Fareeha Umar Hospital & Maternity Home, Lodhran',
 			'Learn about Fareeha Umar Hospital & Maternity Home in Lodhran, its patient-focused approach, maternity services and commitment to accessible healthcare.',
 		),
@@ -512,6 +512,7 @@ function fuh_install_starter_content() {
 	$fields = array(
 		'_fuh_role_label'  => 'Owner',
 		'_fuh_designation' => 'Consultant Gynecologist & IVF Specialist',
+		'_fuh_qualifications' => 'MBBS, FCPS (Gyn & Obs)',
 		'_fuh_specialty'   => 'Gynecology & Obstetrics',
 		'_fuh_timings'     => 'Daily, 12:00 PM – 03:00 PM & 04:00 PM – 10:00 PM',
 		'_fuh_bookable'    => '1',
@@ -532,8 +533,13 @@ function fuh_install_starter_content() {
 			'menu_order'   => 1,
 		)
 	);
-	update_post_meta( $umar, '_fuh_role_label', 'Managing Director' );
-	update_post_meta( $umar, '_fuh_designation', 'Hospital Management' );
+	update_post_meta( $umar, '_fuh_role_label', 'MD' );
+	update_post_meta( $umar, '_fuh_designation', 'Managing Director' );
+	update_post_meta( $umar, '_fuh_qualifications', 'MBBS, MPH' );
+	$img_umar = fuh_sideload_bundled( 'dr-umar-farooq.webp', 'Dr. Umar Farooq' );
+	if ( $img_umar ) {
+		set_post_thumbnail( $umar, $img_umar );
+	}
 	update_post_meta( $umar, '_fuh_leadership', '1' );
 	update_post_meta( $umar, '_fuh_bookable', '0' );
 
@@ -629,3 +635,37 @@ function fuh_upgrade_content() {
 	update_option( 'fuh_content_version', '1.2.3' );
 }
 add_action( 'admin_init', 'fuh_upgrade_content' );
+
+/** One-time update (1.2.6): leadership details, Dr. Umar Farooq photo and PHC licence in saved content. */
+function fuh_upgrade_content_126() {
+	if ( version_compare( get_option( 'fuh_content_version', '0' ), '1.2.6', '>=' ) ) {
+		return;
+	}
+	$meta = array(
+		'dr-fareeha-umar' => array( '_fuh_role_label' => 'Owner', '_fuh_qualifications' => 'MBBS, FCPS (Gyn & Obs)', '_fuh_designation' => 'Consultant Gynecologist & IVF Specialist' ),
+		'dr-umar-farooq'  => array( '_fuh_role_label' => 'MD', '_fuh_qualifications' => 'MBBS, MPH', '_fuh_designation' => 'Managing Director' ),
+	);
+	foreach ( $meta as $slug => $fields ) {
+		$doc = get_page_by_path( $slug, OBJECT, 'fuh_doctor' );
+		if ( ! $doc ) {
+			continue;
+		}
+		foreach ( $fields as $k => $v ) {
+			update_post_meta( $doc->ID, $k, wp_slash( $v ) );
+		}
+		if ( 'dr-umar-farooq' === $slug && ! has_post_thumbnail( $doc ) ) {
+			$img = fuh_sideload_bundled( 'dr-umar-farooq.webp', 'Dr. Umar Farooq' );
+			if ( $img ) {
+				set_post_thumbnail( $doc->ID, $img );
+			}
+		}
+	}
+	foreach ( get_posts( array( 'post_type' => 'page', 'post_status' => 'any', 'numberposts' => -1 ) ) as $p ) {
+		$content = str_replace( '[add PHC licence number]', 'RL No. 2062367060', $p->post_content );
+		if ( $content !== $p->post_content ) {
+			wp_update_post( wp_slash( array( 'ID' => $p->ID, 'post_content' => $content ) ) );
+		}
+	}
+	update_option( 'fuh_content_version', '1.2.6' );
+}
+add_action( 'admin_init', 'fuh_upgrade_content_126', 20 );

@@ -88,6 +88,7 @@ function fuh_defaults() {
 		'linkedin'          => '',
 
 		// Footer.
+		'phc_licence'       => 'RL No. 2062367060',
 		'footer_about'      => 'A trusted name for women’s, children’s and family healthcare in Lodhran.',
 		'copyright'         => '© {year} Fareeha Umar Hospital & Maternity Home. All Rights Reserved.',
 		'disclaimer'        => 'Medical information on this website is provided for general educational purposes and is not a substitute for professional medical advice, examination, diagnosis or treatment. In an emergency, contact the hospital directly or call Rescue 1122 for ambulance assistance in Punjab.',
