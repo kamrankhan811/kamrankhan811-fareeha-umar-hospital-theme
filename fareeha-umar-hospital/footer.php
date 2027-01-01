@@ -77,7 +77,6 @@ $fuh_host  = wp_parse_url( home_url(), PHP_URL_HOST );
 
 	<div class="footer-bottom">
 		<div class="container">
-			<p class="disclaimer"><?php echo esc_html( fuh_mod( 'disclaimer' ) ); ?></p>
 			<p class="copyright"><?php echo esc_html( fuh_copyright() ); ?>
 			<?php
 			$fuh_privacy = get_privacy_policy_url();
