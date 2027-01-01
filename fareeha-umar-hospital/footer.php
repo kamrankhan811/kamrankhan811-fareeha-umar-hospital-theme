@@ -22,6 +22,11 @@ $fuh_host  = wp_parse_url( home_url(), PHP_URL_HOST );
 					<span class="brand-l3"><?php echo esc_html( fuh_mod( 'name_line3' ) ); ?></span>
 				</span>
 			</a>
+			<?php if ( fuh_mod( 'map_embed' ) ) : ?>
+			<div class="footer-map">
+				<iframe title="<?php echo esc_attr( fuh_name() . ' – ' . __( 'location map', 'fuh' ) ); ?>" src="<?php echo esc_url( fuh_mod( 'map_embed' ) ); ?>" width="400" height="170" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+			</div>
+			<?php endif; ?>
 			<p><?php echo esc_html( fuh_mod( 'footer_about' ) ); ?></p>
 		</div>
 

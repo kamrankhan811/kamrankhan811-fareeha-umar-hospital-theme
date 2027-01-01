@@ -446,3 +446,6 @@ h3{font-weight:600}
 .social-links a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .social-links a:active{transform:translateY(-1px) scale(.98)}
 @media (prefers-reduced-motion:reduce){.social-links a{transition:background-color .2s,color .2s}.social-links a:hover,.social-links a:focus-visible{transform:none}}
+/* v1.2.5 footer map */
+.footer-map{margin-top:18px;border-radius:12px;overflow:hidden;border:2px solid rgba(255,255,255,.25);box-shadow:0 8px 20px rgba(0,0,0,.2);line-height:0}
+.footer-map iframe{display:block;width:100%;height:170px;border:0}
