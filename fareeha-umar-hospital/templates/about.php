@@ -33,6 +33,7 @@ while ( have_posts() ) :
 		</div>
 	</div>
 	<?php
+	get_template_part( 'template-parts/achievement' );
 	get_template_part( 'template-parts/leadership' );
 endwhile;
 get_footer();
