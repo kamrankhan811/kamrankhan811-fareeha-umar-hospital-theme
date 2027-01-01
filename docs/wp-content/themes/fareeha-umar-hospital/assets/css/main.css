@@ -498,3 +498,7 @@ h1,h2,h3,h4,h5,h6{text-transform:capitalize}
 .home-entry{text-align:left}
 .home-entry>:first-child{margin-top:0}
 .home-entry h2{text-align:left;margin-top:1.4em;margin-bottom:.5em}
+/* v1.3.3 footer: about text above map, licence under Follow Us */
+.footer-brand>p{margin:16px 0 0}
+.footer-brand .footer-map{margin-top:16px}
+.footer-hours .footer-licence{display:block;margin-top:0!important;font-weight:400}
