@@ -66,7 +66,7 @@ $fuh_privacy  = get_privacy_policy_url();
 		<div class="field">
 			<label for="fuh_date"><?php esc_html_e( 'Preferred date', 'fuh' ); ?> <span aria-hidden="true">*</span></label>
 			<input id="fuh_date" name="fuh_date" type="date" required min="<?php echo esc_attr( $fuh_today ); ?>" max="<?php echo esc_attr( $fuh_max ); ?>" aria-describedby="fuh_date_help">
-			<small id="fuh_date_help" class="help"><?php echo esc_html( fuh_mod( 'opd_days' ) . ', ' . fuh_mod( 'opd_hours' ) . '. ' . fuh_mod( 'opd_closed' ) ); ?></small>
+			<small id="fuh_date_help" class="help"><?php echo esc_html( trim( 'OPD ' . fuh_mod( 'opd_days' ) . ', ' . fuh_mod( 'opd_hours' ) . '. ' . fuh_mod( 'opd_closed' ) ) ); ?></small>
 		</div>
 		<div class="field field-full">
 			<label for="fuh_message"><?php esc_html_e( 'Reason for visit (optional)', 'fuh' ); ?></label>

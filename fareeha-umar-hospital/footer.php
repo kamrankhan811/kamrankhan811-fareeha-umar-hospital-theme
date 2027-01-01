@@ -69,7 +69,7 @@ $fuh_host  = wp_parse_url( home_url(), PHP_URL_HOST );
 			</ul>
 			<?php endif; ?>
 			<div class="footer-hours">
-				<p><strong><?php esc_html_e( 'OPD', 'fuh' ); ?>:</strong> <?php echo esc_html( fuh_mod( 'opd_hours' ) ); ?><br><?php echo esc_html( fuh_mod( 'opd_days' ) ); ?></p>
+				<p><strong><?php esc_html_e( 'OPD', 'fuh' ); ?> (<?php echo esc_html( fuh_mod( 'opd_days' ) ); ?>):</strong><br><?php echo fuh_opd_hours_html(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped per slot. ?></p>
 				<p><strong><?php esc_html_e( 'Emergency', 'fuh' ); ?>:</strong> <?php echo esc_html( fuh_mod( 'availability' ) ); ?></p>
 			</div>
 		</div>

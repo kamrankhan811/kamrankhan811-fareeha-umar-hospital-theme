@@ -112,7 +112,7 @@ function fuh_starter_pages() {
 			'<p>Request an OPD appointment online. Choose the department and your preferred date; our front desk will call you to confirm the time and the doctor available.</p>
 <p>Please bring previous prescriptions, investigation and ultrasound reports, and a list of the medicines you currently take.</p>',
 			'Book an Appointment | Fareeha Umar Hospital, Lodhran',
-			'Request an appointment at Fareeha Umar Hospital & Maternity Home, Lodhran. OPD Monday to Saturday, 3 PM to 10 PM. Emergency services 24/7.',
+			'Request an appointment at Fareeha Umar Hospital & Maternity Home, Lodhran. OPD daily, 12 PM to 3 PM and 4 PM to 10 PM. Emergency services 24/7.',
 		),
 		'contact-us'                 => array(
 			'Contact Us',
@@ -138,7 +138,7 @@ function fuh_starter_pages() {
 ?? When should I seek help for pregnancy bleeding? | Seek urgent medical assessment for bleeding during pregnancy, especially if it is heavy or accompanied by pain, dizziness or fainting.
 ?? Does the hospital have a laboratory? | The hospital has pathology laboratory resources. Contact the hospital to confirm which tests are currently available and their preparation requirements.
 ?? Does the hospital have blood bank resources? | The hospital has blood bank resources. Confirm the required blood group or component and current availability directly with the hospital.
-?? What are the OPD timings? | OPD runs Monday to Saturday, 3:00 PM to 10:00 PM. OPD is closed on Sunday. Emergency services remain available 24/7.
+?? What are the OPD timings? | OPD runs daily, 12:00 PM to 03:00 PM and 04:00 PM to 10:00 PM. Emergency services are available 24/7.
 ?? How can I book an appointment? | Use the online appointment form or call the hospital and ask about the relevant department, consultant availability and appointment timings.
 ?? What should I bring to a consultation? | Bring previous prescriptions, investigation reports, imaging reports, a list of current medicines and relevant medical records.
 ?? Is the website a substitute for medical advice? | No. Website information is general education and cannot replace a consultation, examination, diagnosis or treatment from a qualified healthcare professional.',
@@ -513,7 +513,7 @@ function fuh_install_starter_content() {
 		'_fuh_role_label'  => 'Owner',
 		'_fuh_designation' => 'Consultant Gynecologist & IVF Specialist',
 		'_fuh_specialty'   => 'Gynecology & Obstetrics',
-		'_fuh_timings'     => 'Monday – Saturday, 3:00 PM – 10:00 PM',
+		'_fuh_timings'     => 'Daily, 12:00 PM – 03:00 PM & 04:00 PM – 10:00 PM',
 		'_fuh_bookable'    => '1',
 		'_fuh_leadership'  => '1',
 	);
@@ -592,3 +592,40 @@ add_action(
 	},
 	5
 );
+
+/**
+ * One-time update of content already saved in the database when OPD hours change.
+ * Runs once per content version on the next admin page load.
+ */
+function fuh_upgrade_content() {
+	if ( version_compare( get_option( 'fuh_content_version', '0' ), '1.2.3', '>=' ) ) {
+		return;
+	}
+	$map   = array(
+		'OPD runs Monday to Saturday, 3:00 PM to 10:00 PM. OPD is closed on Sunday. Emergency services remain available 24/7.' => 'OPD runs daily, 12:00 PM to 03:00 PM and 04:00 PM to 10:00 PM. Emergency services are available 24/7.',
+		'OPD Monday to Saturday, 3 PM to 10 PM.'  => 'OPD daily, 12 PM to 3 PM and 4 PM to 10 PM.',
+		'Monday – Saturday, 3:00 PM – 10:00 PM' => 'Daily, 12:00 PM – 03:00 PM & 04:00 PM – 10:00 PM',
+	);
+	$posts = get_posts(
+		array(
+			'post_type'   => array( 'page', 'post', 'fuh_service', 'fuh_doctor' ),
+			'post_status' => 'any',
+			'numberposts' => -1,
+		)
+	);
+	foreach ( $posts as $p ) {
+		$content = strtr( $p->post_content, $map );
+		$excerpt = strtr( $p->post_excerpt, $map );
+		if ( $content !== $p->post_content || $excerpt !== $p->post_excerpt ) {
+			wp_update_post( wp_slash( array( 'ID' => $p->ID, 'post_content' => $content, 'post_excerpt' => $excerpt ) ) );
+		}
+		foreach ( array( '_fuh_seo_title', '_fuh_seo_desc', '_fuh_timings' ) as $key ) {
+			$val = get_post_meta( $p->ID, $key, true );
+			if ( is_string( $val ) && '' !== $val && strtr( $val, $map ) !== $val ) {
+				update_post_meta( $p->ID, $key, wp_slash( strtr( $val, $map ) ) );
+			}
+		}
+	}
+	update_option( 'fuh_content_version', '1.2.3' );
+}
+add_action( 'admin_init', 'fuh_upgrade_content' );

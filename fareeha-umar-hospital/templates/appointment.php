@@ -16,7 +16,7 @@ while ( have_posts() ) :
 				<div class="entry-content"><?php the_content(); ?></div>
 				<div class="side-card">
 					<h2><?php echo fuh_icon( 'clock', 22 ); // phpcs:ignore ?> <?php esc_html_e( 'OPD Timings', 'fuh' ); ?></h2>
-					<p><strong><?php echo esc_html( fuh_mod( 'opd_hours' ) ); ?></strong><br><?php echo esc_html( fuh_mod( 'opd_days' ) ); ?><br><?php echo esc_html( fuh_mod( 'opd_closed' ) ); ?></p>
+					<p><strong><?php echo fuh_opd_hours_html(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped per slot. ?></strong><br><?php echo esc_html( fuh_mod( 'opd_days' ) ); ?><?php if ( fuh_mod( 'opd_closed' ) ) : ?><br><?php echo esc_html( fuh_mod( 'opd_closed' ) ); ?><?php endif; ?></p>
 				</div>
 				<div class="side-card emergency-card">
 					<h2><?php echo fuh_icon( 'heart-pulse', 22 ); // phpcs:ignore ?> <?php esc_html_e( 'Emergency?', 'fuh' ); ?></h2>

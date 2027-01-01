@@ -64,7 +64,7 @@ function fuh_doctor_fields() {
 		'_fuh_specialty'      => array( __( 'Specialty / department', 'fuh' ), 'text', '' ),
 		'_fuh_qualifications' => array( __( 'Verified qualifications', 'fuh' ), 'text', __( 'e.g. MBBS, FCPS (Obs & Gynae). Publish only after verification.', 'fuh' ) ),
 		'_fuh_pmdc'           => array( __( 'PMDC registration no.', 'fuh' ), 'text', '' ),
-		'_fuh_timings'        => array( __( 'Consultation days & timings', 'fuh' ), 'text', __( 'e.g. Mon–Sat, 3:00 PM – 10:00 PM', 'fuh' ) ),
+		'_fuh_timings'        => array( __( 'Consultation days & timings', 'fuh' ), 'text', __( 'e.g. Daily, 12:00 PM – 03:00 PM & 04:00 PM – 10:00 PM', 'fuh' ) ),
 		'_fuh_bookable'       => array( __( 'Patients can choose this doctor in the appointment form', 'fuh' ), 'checkbox', '' ),
 		'_fuh_leadership'     => array( __( 'Show in “Our Leadership” on the homepage', 'fuh' ), 'checkbox', '' ),
 	);

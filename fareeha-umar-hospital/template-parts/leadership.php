@@ -29,8 +29,8 @@ $fuh_leaders = fuh_get_doctors( true );
 				<span class="mini-icon"><?php echo fuh_icon( 'clock', 30 ); // phpcs:ignore ?></span>
 				<div>
 					<h3><?php esc_html_e( 'OPD Timing', 'fuh' ); ?></h3>
-					<p class="pill-pink"><?php echo esc_html( fuh_mod( 'opd_hours' ) ); ?></p>
-					<p class="muted"><?php echo esc_html( fuh_mod( 'opd_days' ) . ' · ' . fuh_mod( 'opd_closed' ) ); ?></p>
+					<p class="pill-pink"><?php echo fuh_opd_hours_html(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped per slot. ?></p>
+					<p class="muted"><?php echo esc_html( implode( ' · ', array_filter( array( fuh_mod( 'opd_days' ), fuh_mod( 'opd_closed' ) ) ) ) ); ?></p>
 				</div>
 			</div>
 			<div class="mini-card reveal">

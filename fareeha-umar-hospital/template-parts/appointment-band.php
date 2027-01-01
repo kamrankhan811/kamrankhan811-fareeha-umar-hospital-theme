@@ -14,7 +14,9 @@
 			<p><?php esc_html_e( 'Send your preferred date and department. Our front desk will call you to confirm the time and the doctor available.', 'fuh' ); ?></p>
 			<ul class="check-list">
 				<li><?php echo fuh_icon( 'check', 18 ); // phpcs:ignore ?> <?php echo esc_html( fuh_mod( 'opd_days' ) . ': ' . fuh_mod( 'opd_hours' ) ); ?></li>
+				<?php if ( fuh_mod( 'opd_closed' ) ) : ?>
 				<li><?php echo fuh_icon( 'check', 18 ); // phpcs:ignore ?> <?php echo esc_html( fuh_mod( 'opd_closed' ) ); ?></li>
+				<?php endif; ?>
 				<li><?php echo fuh_icon( 'check', 18 ); // phpcs:ignore ?> <?php esc_html_e( 'Emergency care 24/7, no appointment needed', 'fuh' ); ?></li>
 			</ul>
 			<p class="btn-row">

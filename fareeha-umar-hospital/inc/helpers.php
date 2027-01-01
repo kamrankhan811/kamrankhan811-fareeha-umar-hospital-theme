@@ -52,7 +52,7 @@ function fuh_defaults() {
 		'slide2_btn_url'    => '/appointment/',
 		'slide3_eyebrow'    => 'Meet our Consultant',
 		'slide3_title'      => 'Dr. Fareeha Umar – Consultant Gynecologist & IVF Specialist',
-		'slide3_text'       => 'Women’s health, pregnancy and fertility consultations. OPD Monday to Saturday, 3 PM to 10 PM.',
+		'slide3_text'       => 'Women’s health, pregnancy and fertility consultations. OPD daily, 12 PM to 3 PM and 4 PM to 10 PM.',
 		'slide3_image'      => 0,
 		'slide3_btn_label'  => 'View Profile',
 		'slide3_btn_url'    => '/doctors/dr-fareeha-umar/',
@@ -72,11 +72,11 @@ function fuh_defaults() {
 		'trust4_icon'       => 'bed',
 
 		// OPD.
-		'opd_hours'         => '3:00 PM – 10:00 PM',
-		'opd_days'          => 'Monday – Saturday',
-		'opd_closed'        => 'Sunday: OPD Closed',
-		'availability'      => '24 Hours / 7 Days',
-		'closed_weekday'    => 0, // 0 = Sunday. Appointment dates on this weekday are refused.
+		'opd_hours'         => '12:00 PM – 03:00 PM & 04:00 PM – 10:00 PM',
+		'opd_days'          => 'Daily',
+		'opd_closed'        => '',
+		'availability'      => '24/7',
+		'closed_weekday'    => -1, // -1 = open daily. 0 = Sunday, 1 = Monday ... refuses appointments on that weekday.
 		'building_image'    => 0,
 
 		// Social. Empty links are hidden.
@@ -301,4 +301,9 @@ function fuh_breadcrumbs() {
 /** Allowed HTML for short Customizer text with emphasis. */
 function fuh_kses_inline( $text ) {
 	return wp_kses( $text, array( 'em' => array(), 'strong' => array(), 'br' => array(), 'span' => array( 'class' => true ) ) );
+}
+
+/** OPD hours as HTML, one time slot per line ("A & B" becomes two lines). */
+function fuh_opd_hours_html() {
+	return implode( '<br>', array_map( 'esc_html', explode( ' & ', fuh_mod( 'opd_hours' ) ) ) );
 }

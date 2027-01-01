@@ -16,8 +16,8 @@ $fuh_show_cards = isset( $args['cards'] ) ? $args['cards'] : true;
 				<span class="info-icon"><?php echo fuh_icon( 'clock', 34 ); // phpcs:ignore ?></span>
 				<div>
 					<h3><?php esc_html_e( 'OPD Timings', 'fuh' ); ?></h3>
-					<p class="pill-pink"><?php echo esc_html( fuh_mod( 'opd_hours' ) ); ?></p>
-					<p><?php echo esc_html( fuh_mod( 'opd_days' ) ); ?><br><span class="muted"><?php echo esc_html( fuh_mod( 'opd_closed' ) ); ?></span></p>
+					<p class="pill-pink"><?php echo fuh_opd_hours_html(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped per slot. ?></p>
+					<p><?php echo esc_html( fuh_mod( 'opd_days' ) ); ?><?php if ( fuh_mod( 'opd_closed' ) ) : ?><br><span class="muted"><?php echo esc_html( fuh_mod( 'opd_closed' ) ); ?></span><?php endif; ?></p>
 				</div>
 			</div>
 			<div class="info-card reveal">

@@ -358,7 +358,7 @@ function fuh_llms_txt() {
 		$out[] = '- Email: ' . fuh_mod( 'email' );
 	}
 	$out[] = '- Hospital: open 24/7 for emergency and inpatient care';
-	$out[] = '- OPD: ' . fuh_mod( 'opd_days' ) . ', ' . fuh_mod( 'opd_hours' ) . ' (' . fuh_mod( 'opd_closed' ) . ')';
+	$out[] = '- OPD: ' . fuh_mod( 'opd_days' ) . ', ' . fuh_mod( 'opd_hours' ) . ( fuh_mod( 'opd_closed' ) ? ' (' . fuh_mod( 'opd_closed' ) . ')' : '' );
 	$out[] = '- Book an appointment: ' . home_url( '/appointment/' );
 	$sections = array(
 		'Pages'    => get_pages( array( 'sort_column' => 'menu_order' ) ),
