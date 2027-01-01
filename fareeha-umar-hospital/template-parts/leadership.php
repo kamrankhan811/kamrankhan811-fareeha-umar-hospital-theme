@@ -1,6 +1,6 @@
 <?php
 /**
- * Leadership + building photo.
+ * Leadership, OPD timing, address and PHC licence.
  *
  * @package FUH
  */
@@ -41,20 +41,17 @@ $fuh_leaders = fuh_get_doctors( true );
 					<a class="text-link" href="<?php echo esc_url( fuh_mod( 'directions_url' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Get Directions', 'fuh' ); ?> <?php echo fuh_icon( 'arrow-right', 16 ); // phpcs:ignore ?></a>
 				</div>
 			</div>
+			<?php if ( fuh_mod( 'phc_licence' ) ) : ?>
+			<div class="mini-card reveal">
+				<span class="mini-icon"><?php echo fuh_icon( 'shield-check', 30 ); // phpcs:ignore ?></span>
+				<div>
+					<h3><?php esc_html_e( 'PHC Licensed', 'fuh' ); ?></h3>
+					<p><?php esc_html_e( 'Punjab Healthcare Commission (PHC)', 'fuh' ); ?></p>
+					<p><?php esc_html_e( 'Licence number:', 'fuh' ); ?> <strong><?php echo esc_html( fuh_mod( 'phc_licence' ) ); ?></strong></p>
+				</div>
+			</div>
+			<?php endif; ?>
 		</div>
 		</div>
-		<figure class="building reveal">
-			<?php
-			echo fuh_img( // phpcs:ignore
-				(int) fuh_mod( 'building_image' ),
-				'hospital-building-placeholder.webp',
-				array(
-					'alt'    => fuh_name() . ', Lodhran',
-					'width'  => 520,
-					'height' => 468,
-				)
-			);
-			?>
-		</figure>
 	</div>
 </section>

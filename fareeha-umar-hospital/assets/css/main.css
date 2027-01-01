@@ -453,3 +453,9 @@ h3{font-weight:600}
 .doctor-info .role-tag{font-weight:500;color:var(--pink);font-size:.85em;white-space:nowrap}
 .doctor-info .quals,.entry-content .quals{margin:2px 0 0;font-weight:600;color:var(--blue)}
 .footer-licence{display:flex;align-items:center;gap:8px;margin-top:12px!important;font-weight:600}
+/* v1.2.7 leadership full width, 3 info cards */
+.leadership-grid{grid-template-columns:1fr}
+.mini-cards{grid-template-columns:repeat(3,1fr)}
+@media (max-width:1024px){.mini-cards{grid-template-columns:1fr 1fr}}
+@media (max-width:768px){.mini-cards{grid-template-columns:1fr}}
+.mini-card strong{white-space:nowrap}
