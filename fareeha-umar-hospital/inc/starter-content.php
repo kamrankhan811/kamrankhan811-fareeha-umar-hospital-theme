@@ -535,7 +535,7 @@ function fuh_install_starter_content() {
 	);
 	update_post_meta( $umar, '_fuh_role_label', 'MD' );
 	update_post_meta( $umar, '_fuh_designation', 'Managing Director' );
-	update_post_meta( $umar, '_fuh_qualifications', 'MBBS, MPH' );
+	update_post_meta( $umar, '_fuh_qualifications', 'MBBS, MD, MPH' );
 	$img_umar = fuh_sideload_bundled( 'dr-umar-farooq.webp', 'Dr. Umar Farooq' );
 	if ( $img_umar ) {
 		set_post_thumbnail( $umar, $img_umar );
@@ -636,14 +636,14 @@ function fuh_upgrade_content() {
 }
 add_action( 'admin_init', 'fuh_upgrade_content' );
 
-/** One-time update (1.2.6): leadership details, Dr. Umar Farooq photo and PHC licence in saved content. */
+/** One-time update (1.2.6, re-run 1.3.2 for Dr. Umar's MD degree): leadership details, Dr. Umar Farooq photo and PHC licence in saved content. */
 function fuh_upgrade_content_126() {
-	if ( version_compare( get_option( 'fuh_content_version', '0' ), '1.2.6', '>=' ) ) {
+	if ( version_compare( get_option( 'fuh_content_version', '0' ), '1.3.2', '>=' ) ) {
 		return;
 	}
 	$meta = array(
 		'dr-fareeha-umar' => array( '_fuh_role_label' => 'Owner', '_fuh_qualifications' => 'MBBS, FCPS (Gyn & Obs)', '_fuh_designation' => 'Consultant Gynecologist & IVF Specialist' ),
-		'dr-umar-farooq'  => array( '_fuh_role_label' => 'MD', '_fuh_qualifications' => 'MBBS, MPH', '_fuh_designation' => 'Managing Director' ),
+		'dr-umar-farooq'  => array( '_fuh_role_label' => 'MD', '_fuh_qualifications' => 'MBBS, MD, MPH', '_fuh_designation' => 'Managing Director' ),
 	);
 	foreach ( $meta as $slug => $fields ) {
 		$doc = get_page_by_path( $slug, OBJECT, 'fuh_doctor' );
@@ -666,6 +666,6 @@ function fuh_upgrade_content_126() {
 			wp_update_post( wp_slash( array( 'ID' => $p->ID, 'post_content' => $content ) ) );
 		}
 	}
-	update_option( 'fuh_content_version', '1.2.6' );
+	update_option( 'fuh_content_version', '1.3.2' );
 }
 add_action( 'admin_init', 'fuh_upgrade_content_126', 20 );
