@@ -84,6 +84,7 @@ function fuh_customizer_schema() {
 			__( 'Social media', 'fuh' ),
 			array(
 				'facebook'  => array( 'Facebook URL', 'url' ),
+				'google_business' => array( 'Google Business / Maps URL', 'url' ),
 				'instagram' => array( 'Instagram URL', 'url' ),
 				'youtube'   => array( 'YouTube URL', 'url' ),
 				'tiktok'    => array( 'TikTok URL', 'url' ),

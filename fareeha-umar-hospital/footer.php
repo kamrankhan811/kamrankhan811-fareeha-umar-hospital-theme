@@ -23,7 +23,6 @@ $fuh_host  = wp_parse_url( home_url(), PHP_URL_HOST );
 				</span>
 			</a>
 			<p><?php echo esc_html( fuh_mod( 'footer_about' ) ); ?></p>
-			<p class="footer-tagline"><?php echo esc_html( fuh_mod( 'tagline' ) ); ?></p>
 		</div>
 
 		<div>

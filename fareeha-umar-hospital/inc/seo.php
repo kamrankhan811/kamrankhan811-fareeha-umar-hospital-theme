@@ -177,9 +177,10 @@ function fuh_schema_hospital() {
 			'streetAddress'   => trim( preg_replace( '/,?\s*Lodhran.*$/i', '', fuh_mod( 'address' ) ) ),
 			'addressLocality' => 'Lodhran',
 			'addressRegion'   => 'Punjab',
+			'postalCode'      => '59320',
 			'addressCountry'  => 'PK',
 		),
-		'hasMap'                    => fuh_mod( 'directions_url' ),
+		'hasMap'                    => fuh_mod( 'google_business' ) ? fuh_mod( 'google_business' ) : fuh_mod( 'directions_url' ),
 		'openingHoursSpecification' => array(
 			'@type'     => 'OpeningHoursSpecification',
 			'dayOfWeek' => array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday' ),

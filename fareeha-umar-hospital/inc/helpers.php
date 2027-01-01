@@ -27,10 +27,10 @@ function fuh_defaults() {
 		'whatsapp'          => '+92 300 6829575',
 		'email'             => 'info@fareehaumarhospital.com',
 		'address'           => 'Near THQ Level (Old Family & Children) Hospital Lodhran',
-		'map_embed'         => 'https://www.google.com/maps?q=Fareeha+Umar+Hospital+%26+Maternity+Home+Lodhran&output=embed', // PLACEHOLDER: replace with the verified pin embed URL.
-		'directions_url'    => 'https://www.google.com/maps/dir/?api=1&destination=Fareeha+Umar+Hospital+%26+Maternity+Home+Lodhran',
-		'geo_lat'           => '',
-		'geo_lng'           => '',
+		'map_embed'         => 'https://maps.google.com/maps?q=Fareeha+Umar+Hospital+%26+Maternity+Home+Lodhran&ll=29.5286423,71.6333085&z=17&output=embed',
+		'directions_url'    => 'https://www.google.com/maps/dir/?api=1&destination=29.5286423%2C71.6333085',
+		'geo_lat'           => '29.5286423',
+		'geo_lng'           => '71.6333085',
 
 		// Hero.
 		'hero_eyebrow'      => 'Welcome to',
@@ -80,7 +80,8 @@ function fuh_defaults() {
 		'building_image'    => 0,
 
 		// Social. Empty links are hidden.
-		'facebook'          => '',
+		'facebook'          => 'https://www.facebook.com/fareehaumarlodhran',
+		'google_business' => 'https://www.google.com/maps?cid=9321928260896945275',
 		'instagram'         => '',
 		'youtube'           => '',
 		'tiktok'            => '',
@@ -176,7 +177,7 @@ function fuh_img( $id, $fallback, $attr = array() ) {
 /** Social profiles that have a URL, keyed by icon name. */
 function fuh_socials() {
 	$out = array();
-	foreach ( array( 'facebook' => 'Facebook', 'instagram' => 'Instagram', 'youtube' => 'YouTube', 'tiktok' => 'TikTok', 'linkedin' => 'LinkedIn' ) as $key => $label ) {
+	foreach ( array( 'facebook' => 'Facebook', 'google_business' => 'Google', 'instagram' => 'Instagram', 'youtube' => 'YouTube', 'tiktok' => 'TikTok', 'linkedin' => 'LinkedIn' ) as $key => $label ) {
 		$url = fuh_mod( $key );
 		if ( $url ) {
 			$out[ $key ] = array( 'url' => $url, 'label' => $label );
