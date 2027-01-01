@@ -19,8 +19,8 @@
 		"layout": { "contentSize": "780px", "wideSize": "1200px" },
 		"typography": {
 			"fontFamilies": [
-				{ "slug": "heading", "name": "Poppins", "fontFamily": "Poppins, \"Segoe UI\", system-ui, sans-serif" },
-				{ "slug": "body", "name": "Poppins", "fontFamily": "Poppins, \"Segoe UI\", system-ui, sans-serif" },
+				{ "slug": "heading", "name": "Poppins", "fontFamily": "Poppins, \"Segoe UI\", system-ui, -apple-system, sans-serif" },
+				{ "slug": "body", "name": "Poppins", "fontFamily": "Poppins, \"Segoe UI\", system-ui, -apple-system, sans-serif" },
 				{ "slug": "urdu", "name": "Noto Nastaliq Urdu", "fontFamily": "\"Noto Nastaliq Urdu\", serif" }
 			],
 			"fontSizes": [
@@ -34,11 +34,11 @@
 	},
 	"styles": {
 		"color": { "background": "#FFFFFF", "text": "#263238" },
-		"typography": { "fontFamily": "var(--wp--preset--font-family--body)", "fontSize": "16px", "lineHeight": "1.7" },
+		"typography": { "fontFamily": "var(--wp--preset--font-family--body)", "fontSize": "17px", "lineHeight": "1.7" },
 		"elements": {
 			"heading": { "color": { "text": "#103B73" }, "typography": { "fontFamily": "var(--wp--preset--font-family--heading)" } },
 			"link": { "color": { "text": "#0866B5" } },
-			"button": { "color": { "background": "#D81159", "text": "#FFFFFF" }, "border": { "radius": "999px" }, "typography": { "fontFamily": "var(--wp--preset--font-family--body)", "fontWeight": "600" } }
+			"button": { "color": { "background": "#D81159", "text": "#FFFFFF" }, "border": { "radius": "999px" }, "typography": { "fontFamily": "var(--wp--preset--font-family--body)", "fontWeight": "800" } }
 		}
 	}
 }

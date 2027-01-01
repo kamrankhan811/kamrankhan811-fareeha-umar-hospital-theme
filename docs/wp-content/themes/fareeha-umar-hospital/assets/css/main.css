@@ -415,3 +415,24 @@ h3{font-weight:600}
 @media (max-width:768px){.mini-cards{grid-template-columns:1fr}}
 @media (max-width:480px){.brand .logo-mark{height:48px;width:auto}}
 .hero-img.hero-img-top{object-position:center 12%}
+
+/* ===== v1.2 typography (Kamran's spec, 2027-01-01) ===== */
+:root{--f-head:'Poppins','Segoe UI',system-ui,-apple-system,sans-serif;--f-body:'Poppins','Segoe UI',system-ui,-apple-system,sans-serif;--f-ui:'Poppins','Segoe UI',system-ui,-apple-system,sans-serif}
+body{font-size:17px;line-height:1.7}
+h1,.hero-title,.page-title{font-weight:600}
+.hero-title,.page-title{font-size:clamp(32px,4vw,48px)}
+.slide-title{font-size:clamp(30px,3.6vw,48px);font-weight:600}
+h2,.section-title,.entry-content h2,.appt-title{font-size:clamp(26px,2.8vw,35.2px);font-weight:700}
+h3{font-weight:600}
+.service-card h3,.mini-card h3,.info-card h3,.entry-content h3{font-size:20px;font-weight:700}
+.doctor-info h3{font-size:24px;font-weight:700}
+.trust-item strong{font-size:18px}
+.primary-nav a{font-weight:600;font-size:15px}
+.primary-nav .sub-menu a{font-size:14px}
+.btn,.primary-nav a.nav-cta{font-weight:800;font-size:16px}
+.btn-lg{font-size:18px}
+.hero-text,.section-head p{font-size:17px}
+.service-card p{font-size:15px}
+.site-footer,.footer-brand p,.footer-contact li,.footer-hours p,.footer-links a{font-size:17.5px}
+.footer-bottom{font-size:15px}
+@media (max-width:600px){body{font-size:16px}.site-footer,.footer-brand p,.footer-contact li,.footer-hours p,.footer-links a{font-size:16px}.btn-lg{font-size:16px}}

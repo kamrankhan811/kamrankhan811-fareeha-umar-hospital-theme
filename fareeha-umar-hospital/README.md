@@ -1,6 +1,6 @@
 # FUH – Fareeha Umar Hospital & Maternity Home theme (v1.1.0)
 
-Lightweight custom WordPress theme. No page builder, no jQuery, self-hosted Poppins font, 3-slide hero slider (Customize > FUH Hospital Settings > Hero banner / Hero slider).
+Lightweight custom WordPress theme. No page builder, no jQuery, self-hosted Poppins font (400–800; H1 48px/600, H2 35.2px/700, body 17px, buttons 800), 3-slide hero slider (Customize > FUH Hospital Settings > Hero banner / Hero slider).
 
 ## Install
 1. WordPress 6.3+ (latest recommended), PHP 7.4+.
@@ -43,3 +43,7 @@ Nonce (CSRF), honeypot, 3-second time trap, 5 requests/hour/IP, server-side vali
 `inc/` helpers, icons, theme-setup, post-types, enqueue, customizer, appointments, seo, starter-content ·
 `templates/` about, services, doctors, appointment, contact, faq, gallery ·
 `template-parts/` hero, trust-indicators, services, service-card, leadership, doctor-card, hospital-info, appointment-form, appointment-band, page-hero
+
+## Repository layout
+- `fareeha-umar-hospital/` the WordPress theme (zip this folder to install).
+- `docs/` static HTML preview, served by GitHub Pages.
