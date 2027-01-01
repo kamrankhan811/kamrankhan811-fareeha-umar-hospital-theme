@@ -189,9 +189,7 @@ function fuh_schema_hospital() {
 		'medicalSpecialty'          => array( 'Gynecologic', 'Obstetric', 'Pediatric', 'Surgical', 'Urologic', 'Musculoskeletal', 'Otolaryngologic', 'Emergency' ),
 		'areaServed'                => array( '@type' => 'City', 'name' => 'Lodhran' ),
 	);
-	if ( $logo_id ) {
-		$data['logo'] = wp_get_attachment_image_url( $logo_id, 'full' );
-	}
+	$data['logo'] = $logo_id ? wp_get_attachment_image_url( $logo_id, 'full' ) : fuh_asset( 'images/favicon-512.png' );
 	if ( fuh_mod( 'email' ) ) {
 		$data['email'] = fuh_mod( 'email' );
 	}
@@ -317,3 +315,76 @@ function fuh_output_schema() {
 	echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@graph' => $graph ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
 }
 add_action( 'wp_head', 'fuh_output_schema', 20 );
+
+/* ---------- Crawl hygiene and AI answer engines (v1.2) ---------- */
+
+// Keep usernames out of public sitemaps and the REST API.
+add_filter(
+	'wp_sitemaps_add_provider',
+	function ( $provider, $name ) {
+		return 'users' === $name ? false : $provider;
+	},
+	10,
+	2
+);
+add_filter(
+	'wp_sitemaps_taxonomies',
+	function ( $taxonomies ) {
+		unset( $taxonomies['category'], $taxonomies['post_tag'] );
+		return $taxonomies;
+	}
+);
+add_filter(
+	'rest_endpoints',
+	function ( $endpoints ) {
+		if ( ! is_user_logged_in() ) {
+			unset( $endpoints['/wp/v2/users'], $endpoints['/wp/v2/users/(?P<id>[\d]+)'] );
+		}
+		return $endpoints;
+	}
+);
+
+/** Plain-text summary for AI assistants (llms.txt convention), served at /llms.txt. */
+function fuh_llms_txt() {
+	$out   = array();
+	$out[] = '# ' . fuh_name();
+	$out[] = '';
+	$out[] = '> ' . wp_strip_all_tags( fuh_mod( 'seo_home_desc' ) );
+	$out[] = '';
+	$out[] = '- Address: ' . fuh_mod( 'address' );
+	$out[] = '- Phone / WhatsApp: ' . fuh_mod( 'phone_primary' );
+	if ( fuh_mod( 'email' ) ) {
+		$out[] = '- Email: ' . fuh_mod( 'email' );
+	}
+	$out[] = '- Hospital: open 24/7 for emergency and inpatient care';
+	$out[] = '- OPD: ' . fuh_mod( 'opd_days' ) . ', ' . fuh_mod( 'opd_hours' ) . ' (' . fuh_mod( 'opd_closed' ) . ')';
+	$out[] = '- Book an appointment: ' . home_url( '/appointment/' );
+	$sections = array(
+		'Pages'    => get_pages( array( 'sort_column' => 'menu_order' ) ),
+		'Services' => get_posts( array( 'post_type' => 'fuh_service', 'numberposts' => 50, 'orderby' => 'menu_order title', 'order' => 'ASC' ) ),
+		'Doctors'  => get_posts( array( 'post_type' => 'fuh_doctor', 'numberposts' => 50, 'orderby' => 'menu_order title', 'order' => 'ASC' ) ),
+	);
+	foreach ( $sections as $label => $items ) {
+		if ( ! $items ) {
+			continue;
+		}
+		$out[] = '';
+		$out[] = '## ' . $label;
+		foreach ( $items as $item ) {
+			$desc  = html_entity_decode( wp_strip_all_tags( get_the_excerpt( $item ) ), ENT_QUOTES, 'UTF-8' );
+			$out[] = '- [' . html_entity_decode( get_the_title( $item ), ENT_QUOTES, 'UTF-8' ) . '](' . get_permalink( $item ) . ')' . ( $desc ? ': ' . $desc : '' );
+		}
+	}
+	return implode( "\n", $out ) . "\n";
+}
+add_action(
+	'parse_request',
+	function ( $wp ) {
+		if ( 'llms.txt' !== $wp->request ) {
+			return;
+		}
+		header( 'Content-Type: text/plain; charset=utf-8' );
+		echo fuh_llms_txt(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- plain text.
+		exit;
+	}
+);
