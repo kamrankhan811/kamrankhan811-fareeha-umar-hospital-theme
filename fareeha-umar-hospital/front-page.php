@@ -12,13 +12,12 @@ get_template_part( 'template-parts/hero' );
 get_template_part( 'template-parts/trust-indicators' );
 get_template_part( 'template-parts/services' );
 get_template_part( 'template-parts/leadership' );
-get_template_part( 'template-parts/hospital-info', null, array( 'cards' => false ) );
 
 if ( 'page' === get_option( 'show_on_front' ) ) {
 	while ( have_posts() ) {
 		the_post();
 		if ( trim( get_the_content() ) ) {
-			echo '<section class="section home-content"><div class="container entry-content narrow">';
+			echo '<section class="section home-content"><div class="container entry-content home-entry">';
 			the_content();
 			echo '</div></section>';
 		}
