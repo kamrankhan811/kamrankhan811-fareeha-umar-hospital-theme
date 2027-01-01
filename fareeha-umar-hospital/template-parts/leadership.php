@@ -11,7 +11,7 @@ $fuh_leaders = fuh_get_doctors( true );
 	<div class="container leadership-grid">
 		<div class="leadership-main">
 		<div class="leadership-panel">
-			<h2 id="leadership-title" class="section-title left"><?php esc_html_e( 'Our Leadership', 'fuh' ); ?></h2>
+			<h2 id="leadership-title" class="section-title"><?php esc_html_e( 'Our Leadership', 'fuh' ); ?></h2>
 			<?php if ( $fuh_leaders ) : ?>
 			<div class="leaders">
 				<?php

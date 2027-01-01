@@ -461,3 +461,13 @@ h3{font-weight:600}
 .mini-card strong{white-space:nowrap}
 /* v1.2.8 headings: first letter of each word capital (Kamran) */
 h1,h2,h3,h4,h5,h6{text-transform:capitalize}
+/* v1.2.9 leadership centred, circular photos */
+.leadership-panel{text-align:center}
+.leadership-section .leaders{max-width:860px;margin:8px auto 0;gap:40px}
+.leadership-section .doctor-card{flex-direction:column;text-align:center;gap:14px}
+.leadership-section .doctor-photo{width:170px;aspect-ratio:1;border-radius:50%;border:5px solid #fff;box-shadow:0 0 0 3px var(--pink),0 14px 30px rgba(216,17,89,.22);transition:transform .3s}
+.leadership-section .doctor-photo img{object-position:50% 18%}
+.leadership-section .doctor-card:hover .doctor-photo{transform:translateY(-4px)}
+.leadership-section .doctor-info h3{margin-bottom:6px}
+.leadership-section .designation{display:inline-block}
+@media (max-width:600px){.leadership-section .doctor-photo{width:150px}}
