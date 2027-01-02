@@ -114,7 +114,7 @@ function fuh_og_image() {
 		return get_the_post_thumbnail_url( null, 'large' );
 	}
 	$id = (int) fuh_mod( 'seo_og_image' );
-	return $id ? wp_get_attachment_image_url( $id, 'full' ) : fuh_asset( 'images/og-default.jpg' );
+	return $id ? wp_get_attachment_image_url( $id, 'full' ) : fuh_asset( 'images/og-fuh-2027.jpg' );
 }
 
 function fuh_head_meta() {
@@ -157,7 +157,12 @@ function fuh_head_meta() {
 	if ( $url ) {
 		echo '<meta property="og:url" content="' . esc_url( $url ) . '">' . "\n";
 	}
-	echo '<meta property="og:image" content="' . esc_url( fuh_og_image() ) . '">' . "\n";
+	$og = fuh_og_image();
+	echo '<meta property="og:image" content="' . esc_url( $og ) . '">' . "\n";
+	if ( false !== strpos( $og, 'og-fuh-2027.jpg' ) ) {
+		echo '<meta property="og:image:width" content="1200">' . "\n" . '<meta property="og:image:height" content="630">' . "\n";
+		echo '<meta property="og:image:alt" content="' . esc_attr( fuh_name() . ', Lodhran' ) . '">' . "\n";
+	}
 	echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
 }
 add_action( 'wp_head', 'fuh_head_meta', 1 );
