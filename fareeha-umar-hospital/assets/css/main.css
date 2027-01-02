@@ -541,9 +541,6 @@ h1,h2,h3,h4,h5,h6{text-transform:capitalize}
 .services-section+.leadership-section{padding-top:36px}
 .achievement-section{padding-top:0}
 .site-footer{margin-top:0}
-.hero .hero-copy{width:fit-content}
-.hero .eyebrow{justify-content:center}
-.hero .eyebrow::before{content:"";height:1.5px;width:60px;background:#ff7aa8}
 .contact-cards{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .contact-card{flex-direction:row;align-items:center;gap:16px;padding:24px}
 .contact-card .icon{flex-shrink:0;margin:0;width:52px;height:52px;padding:12px;border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(216,17,89,.15)}
@@ -597,3 +594,7 @@ h1,h2,h3,h4,h5,h6{text-transform:capitalize}
 @media print{.ask-open,.ask-panel{display:none}}
 .reviews-section .eyebrow{justify-content:center}
 .reviews-section .eyebrow::before{content:"";height:1.5px;width:60px;background:var(--pink)}
+
+/* v1.3.7: slide first line plain and left-aligned, as typed (no lines, no capitals) */
+.hero .eyebrow{justify-content:flex-start;text-transform:none;letter-spacing:.02em;font-size:17px;font-weight:500}
+.hero .eyebrow::before,.hero .eyebrow::after{content:none}
