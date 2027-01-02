@@ -598,3 +598,11 @@ h1,h2,h3,h4,h5,h6{text-transform:capitalize}
 /* v1.3.7: slide first line plain and left-aligned, as typed (no lines, no capitals) */
 .hero .eyebrow{justify-content:flex-start;text-transform:none;letter-spacing:.02em;font-size:17px;font-weight:500}
 .hero .eyebrow::before,.hero .eyebrow::after{content:none}
+
+/* v1.3.8: Doctors page photos in a circle with a pink-to-blue gradient ring (home leadership keeps its pink ring) */
+.doctors-grid .doctor-card{gap:24px;padding:24px 26px;border-left:4px solid var(--pink);transition:transform .25s var(--ease),box-shadow .25s}
+.doctors-grid .doctor-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.doctors-grid .doctor-photo{width:150px;aspect-ratio:1;border-radius:50%;padding:5px;border:0;background:conic-gradient(from 210deg,var(--pink),var(--blue),var(--pink));box-shadow:0 12px 28px rgba(16,59,115,.2)}
+.doctors-grid .doctor-photo img,.doctors-grid .doctor-photo .initials{width:100%;height:100%;border-radius:50%;border:4px solid #fff;object-position:50% 18%;background:var(--pink-soft)}
+.doctors-grid .doctor-photo .initials{display:grid;place-items:center}
+@media (max-width:600px){.doctors-grid .doctor-card{border-left:0;border-top:4px solid var(--pink)}.doctors-grid .doctor-photo{width:140px;margin:0 auto}}

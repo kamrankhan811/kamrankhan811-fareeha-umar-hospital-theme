@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FUH_VERSION', '1.3.7' );
+define( 'FUH_VERSION', '1.3.8' );
 define( 'FUH_DIR', get_template_directory() );
 define( 'FUH_URI', get_template_directory_uri() );
 
