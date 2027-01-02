@@ -26,7 +26,7 @@ while ( have_posts() ) :
 			</div>
 			<div class="appt-grid">
 				<div class="entry-content"><?php the_content(); ?></div>
-				<div><?php get_template_part( 'template-parts/appointment-form' ); ?></div>
+				<div><?php get_template_part( 'template-parts/contact-form' ); ?></div>
 			</div>
 		</div>
 	</div>
