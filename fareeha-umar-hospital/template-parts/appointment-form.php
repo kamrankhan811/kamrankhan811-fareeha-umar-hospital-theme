@@ -80,6 +80,12 @@ $fuh_privacy  = get_privacy_policy_url();
 				<?php endif; ?>
 			</label>
 		</div>
+		<?php if ( fuh_recaptcha_on() ) : ?>
+		<?php fuh_recaptcha_script(); ?>
+		<div class="field field-full captcha">
+			<div class="g-recaptcha" data-sitekey="<?php echo esc_attr( fuh_mod( 'recaptcha_site' ) ); ?>"></div>
+		</div>
+		<?php endif; ?>
 		<div class="field-full">
 			<button class="btn btn-pink btn-lg btn-block" type="submit"><?php esc_html_e( 'Request Appointment', 'fuh' ); ?></button>
 			<p class="form-note"><?php echo fuh_icon( 'alert', 16 ); // phpcs:ignore ?> <?php esc_html_e( 'This is a request, not a confirmed booking. For emergencies call the hospital directly or Rescue 1122.', 'fuh' ); ?></p>

@@ -109,6 +109,7 @@ function fuh_appointment_error_text( $code ) {
 		'date'    => __( 'Please choose a valid date from today onwards.', 'fuh' ),
 		'closed'  => __( 'OPD is closed on the selected day. Please choose another date.', 'fuh' ),
 		'consent' => __( 'Please agree to be contacted about your request.', 'fuh' ),
+		'captcha' => __( 'Please tick “I’m not a robot” and try again.', 'fuh' ),
 		'save'    => __( 'Something went wrong. Please call the hospital.', 'fuh' ),
 	);
 	return isset( $map[ $code ] ) ? $map[ $code ] : $map['save'];
@@ -133,6 +134,9 @@ function fuh_handle_appointment() {
 	}
 
 	$ip      = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+	if ( fuh_recaptcha_on() && ! fuh_recaptcha_ok( isset( $_POST['g-recaptcha-response'] ) ? sanitize_text_field( wp_unslash( $_POST['g-recaptcha-response'] ) ) : '', $ip ) ) {
+		$fail( 'captcha' );
+	}
 	$ip_hash = wp_hash( $ip );
 	$rate    = 'fuh_appt_' . substr( $ip_hash, 0, 20 );
 	$count   = (int) get_transient( $rate );
@@ -163,7 +167,7 @@ function fuh_handle_appointment() {
 	update_post_meta( $id, '_fuh_ip_hash', $ip_hash );
 	set_transient( $rate, $count + 1, HOUR_IN_SECONDS );
 
-	fuh_notify_appointment( $id, $d );
+	update_post_meta( $id, '_fuh_mail_sent', fuh_notify_appointment( $id, $d ) ? 'yes' : 'no' );
 
 	wp_safe_redirect( add_query_arg( 'appt', 'sent', $back ) . '#appointment-form' );
 	exit;
@@ -180,7 +184,7 @@ add_action( 'admin_post_fuh_appointment', 'fuh_handle_appointment' );
 function fuh_notify_appointment( $id, $d ) {
 	$to = fuh_mod( 'appt_email' ) ? fuh_mod( 'appt_email' ) : get_option( 'admin_email' );
 	if ( ! $to ) {
-		return;
+		return false;
 	}
 	$lines = array(
 		'Patient: ' . $d['name'],
@@ -193,7 +197,37 @@ function fuh_notify_appointment( $id, $d ) {
 		'Manage: ' . admin_url( 'post.php?post=' . $id . '&action=edit' ),
 	);
 	/* translators: 1 patient name 2 date */
-	wp_mail( $to, sprintf( __( 'New appointment request: %1$s (%2$s)', 'fuh' ), $d['name'], $d['date'] ), implode( "\n", $lines ) );
+	return wp_mail( $to, sprintf( __( 'New appointment request: %1$s (%2$s)', 'fuh' ), $d['name'], $d['date'] ), implode( "\n", $lines ) );
+}
+
+/** Check a reCAPTCHA v2 token with Google. Fails closed if Google cannot be reached. */
+function fuh_recaptcha_ok( $token, $ip ) {
+	if ( '' === $token ) {
+		return false;
+	}
+	$res = wp_remote_post(
+		'https://www.google.com/recaptcha/api/siteverify',
+		array(
+			'timeout' => 10,
+			'body'    => array(
+				'secret'   => fuh_mod( 'recaptcha_secret' ),
+				'response' => $token,
+				'remoteip' => $ip,
+			),
+		)
+	);
+	if ( is_wp_error( $res ) ) {
+		return false;
+	}
+	$body = json_decode( wp_remote_retrieve_body( $res ), true );
+	return ! empty( $body['success'] );
+}
+
+/** Load the reCAPTCHA script only on pages that show the form, and only once keys are saved. */
+function fuh_recaptcha_script() {
+	if ( fuh_recaptcha_on() ) {
+		wp_enqueue_script( 'google-recaptcha', 'https://www.google.com/recaptcha/api.js', array(), null, array( 'in_footer' => true, 'strategy' => 'async' ) ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
+	}
 }
 
 /* ---------- Admin ---------- */
@@ -344,6 +378,10 @@ function fuh_render_appointment_box( $post ) {
 	);
 	foreach ( $rows as $label => $html ) {
 		echo '<tr><th scope="row">' . esc_html( $label ) . '</th><td>' . $html . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above.
+	}
+	$fuh_mail = get_post_meta( $post->ID, '_fuh_mail_sent', true );
+	if ( $fuh_mail ) {
+		echo '<tr><th scope="row">' . esc_html__( 'Email to hospital', 'fuh' ) . '</th><td>' . ( 'yes' === $fuh_mail ? esc_html__( 'Sent by WordPress', 'fuh' ) : '<strong>' . esc_html__( 'Not sent: check the site email settings', 'fuh' ) . '</strong>' ) . '</td></tr>';
 	}
 	echo '<tr><th scope="row"><label for="fuh_status">' . esc_html__( 'Status', 'fuh' ) . '</label></th><td><select name="fuh_status" id="fuh_status">';
 	foreach ( FUH_APPT_STATUSES as $k => $l ) {

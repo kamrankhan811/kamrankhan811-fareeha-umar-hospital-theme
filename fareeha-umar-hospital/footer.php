@@ -96,12 +96,14 @@ $fuh_host  = wp_parse_url( home_url(), PHP_URL_HOST );
 	</div>
 </footer>
 
-<?php if ( fuh_mod( 'show_whatsapp' ) && fuh_mod( 'whatsapp' ) ) : ?>
+<aside class="quick-contact" aria-label="<?php esc_attr_e( 'Quick contact', 'fuh' ); ?>">
 <?php get_template_part( 'template-parts/ask-us' ); ?>
+<?php if ( fuh_mod( 'show_whatsapp' ) && fuh_mod( 'whatsapp' ) ) : ?>
 <a class="whatsapp-float" href="<?php echo esc_url( fuh_whatsapp_url( __( 'Assalam o Alaikum, I would like information about an appointment.', 'fuh' ) ) ); ?>" target="_blank" rel="noopener" aria-label="<?php esc_attr_e( 'Chat with us on WhatsApp', 'fuh' ); ?>">
 	<?php echo fuh_icon( 'whatsapp', 30 ); // phpcs:ignore ?>
 </a>
 <?php endif; ?>
+</aside>
 
 <?php wp_footer(); ?>
 </body>

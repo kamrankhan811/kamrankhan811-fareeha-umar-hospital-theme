@@ -28,9 +28,11 @@ $fuh_leaders = fuh_get_doctors( true );
 			<div class="mini-card reveal">
 				<span class="mini-icon"><?php echo fuh_icon( 'clock', 30 ); // phpcs:ignore ?></span>
 				<div>
-					<h3><?php esc_html_e( 'OPD Timing', 'fuh' ); ?></h3>
+					<h3><?php esc_html_e( 'OPD Timing', 'fuh' ); ?><?php echo fuh_mod( 'opd_days' ) ? ' (' . esc_html( fuh_mod( 'opd_days' ) ) . ')' : ''; ?></h3>
 					<p class="pill-pink"><?php echo fuh_opd_hours_html(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped per slot. ?></p>
-					<p class="muted"><?php echo esc_html( implode( ' · ', array_filter( array( fuh_mod( 'opd_days' ), fuh_mod( 'opd_closed' ) ) ) ) ); ?></p>
+					<?php if ( fuh_mod( 'opd_closed' ) ) : ?>
+					<p class="muted"><?php echo esc_html( fuh_mod( 'opd_closed' ) ); ?></p>
+					<?php endif; ?>
 				</div>
 			</div>
 			<div class="mini-card reveal">
@@ -46,7 +48,7 @@ $fuh_leaders = fuh_get_doctors( true );
 				<span class="mini-icon"><?php echo fuh_icon( 'shield-check', 30 ); // phpcs:ignore ?></span>
 				<div>
 					<h3><?php esc_html_e( 'PHC Licensed', 'fuh' ); ?></h3>
-					<p><?php esc_html_e( 'Punjab Healthcare Commission (PHC)', 'fuh' ); ?></p>
+					<p><?php esc_html_e( 'Punjab Healthcare Commission', 'fuh' ); ?></p>
 					<p><?php esc_html_e( 'Licence number:', 'fuh' ); ?> <strong><?php echo esc_html( fuh_mod( 'phc_licence' ) ); ?></strong></p>
 				</div>
 			</div>

@@ -139,6 +139,11 @@ function fuh_head_meta() {
 	if ( is_singular() && get_post_meta( get_queried_object_id(), '_fuh_seo_noindex', true ) ) {
 		echo '<meta name="robots" content="noindex, follow">' . "\n";
 	}
+	// Health Articles (posts page): WordPress prints no canonical there; hide it from search until it has articles.
+	if ( is_home() && ! is_front_page() && get_option( 'page_for_posts' ) && ! is_paged() ) {
+		$url = get_permalink( get_option( 'page_for_posts' ) );
+		echo '<link rel="canonical" href="' . esc_url( $url ) . '">' . "\n";
+	}
 	if ( $desc ) {
 		echo '<meta name="description" content="' . esc_attr( $desc ) . '">' . "\n";
 	}
@@ -396,5 +401,17 @@ add_action(
 		header( 'Content-Type: text/plain; charset=utf-8' );
 		echo fuh_llms_txt(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- plain text.
 		exit;
+	}
+);
+
+/** Health Articles page stays out of search results until it has at least one article. */
+add_filter(
+	'wp_robots',
+	function ( $robots ) {
+		if ( is_home() && ! is_front_page() && ! have_posts() ) {
+			$robots['noindex'] = true;
+			$robots['follow']  = true;
+		}
+		return $robots;
 	}
 );

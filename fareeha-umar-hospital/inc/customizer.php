@@ -104,7 +104,9 @@ function fuh_customizer_schema() {
 		'fuh_appts'      => array(
 			__( 'Appointments', 'fuh' ),
 			array(
-				'appt_email'    => array( 'Send new requests to (email)', 'email', 'Empty = the site admin email.' ),
+				'appt_email'    => array( 'Send new requests to (email)', 'email', 'Every form request is emailed here. Empty = the site admin email.' ),
+				'recaptcha_site'   => array( 'Google reCAPTCHA v2 site key', 'text', 'From google.com/recaptcha/admin, type “Challenge (v2) – I’m not a robot”, domain fareehaumarhospital.com. The checkbox appears on all forms once both keys are saved.' ),
+				'recaptcha_secret' => array( 'Google reCAPTCHA v2 secret key', 'text', 'Keep this private. It is stored only in this WordPress site.' ),
 				'appt_max_days' => array( 'How many days ahead patients can choose', 'number' ),
 				'appt_success'  => array( 'Message after a request is sent', 'textarea' ),
 			),

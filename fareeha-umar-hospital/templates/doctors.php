@@ -17,6 +17,7 @@ while ( have_posts() ) :
 			<div class="entry-content intro-block"><?php the_content(); ?></div>
 			<?php endif; ?>
 			<?php if ( $fuh_docs ) : ?>
+			<h2 class="screen-reader-text"><?php esc_html_e( 'Our doctors', 'fuh' ); ?></h2>
 			<div class="doctors-grid">
 				<?php
 				foreach ( $fuh_docs as $fuh_d ) {

@@ -15,6 +15,7 @@ while ( have_posts() ) :
 			<?php if ( trim( get_the_content() ) ) : ?>
 			<div class="entry-content narrow intro-block"><?php the_content(); ?></div>
 			<?php endif; ?>
+			<h2 class="screen-reader-text"><?php esc_html_e( 'All services', 'fuh' ); ?></h2>
 			<ul class="services-grid services-grid-wide">
 				<?php
 				foreach ( fuh_get_services() as $fuh_i => $fuh_s ) {

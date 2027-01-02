@@ -5,6 +5,8 @@
  * @package FUH
  */
 
+defined( 'ABSPATH' ) || exit;
+
 get_header();
 $fuh_title = is_home() && get_option( 'page_for_posts' ) ? get_the_title( get_option( 'page_for_posts' ) ) : ( is_search() ? sprintf( /* translators: %s query */ __( 'Search results for “%s”', 'fuh' ), get_search_query() ) : wp_strip_all_tags( get_the_archive_title() ) );
 get_template_part( 'template-parts/page-hero', null, array( 'title' => $fuh_title ) );

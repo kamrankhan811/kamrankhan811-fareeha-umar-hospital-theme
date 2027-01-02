@@ -110,7 +110,9 @@ function fuh_defaults() {
 		'disclaimer'        => 'Medical information on this website is provided for general educational purposes and is not a substitute for professional medical advice, examination, diagnosis or treatment. In an emergency, contact the hospital directly or call Rescue 1122 for ambulance assistance in Punjab.',
 
 		// Appointments.
-		'appt_email'        => '',
+		'appt_email'        => 'info@fareehaumarhospital.com',
+		'recaptcha_site'    => '',
+		'recaptcha_secret'  => '',
 		'appt_max_days'     => 60,
 		'appt_success'      => 'Thank you. Your appointment request has been received. Our team will call you to confirm the time. This is a request, not a confirmed booking.',
 
@@ -363,4 +365,9 @@ function fuh_kses_inline( $text ) {
 /** OPD hours as HTML, one time slot per line ("A & B" becomes two lines). */
 function fuh_opd_hours_html() {
 	return implode( '<br>', array_map( 'esc_html', explode( ' & ', fuh_mod( 'opd_hours' ) ) ) );
+}
+
+/** Google reCAPTCHA v2 is on only when both keys are saved in Customize > Appointments. */
+function fuh_recaptcha_on() {
+	return fuh_mod( 'recaptcha_site' ) && fuh_mod( 'recaptcha_secret' );
 }
