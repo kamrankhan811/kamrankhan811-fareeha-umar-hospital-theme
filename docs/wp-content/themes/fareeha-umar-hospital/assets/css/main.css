@@ -531,3 +531,7 @@ h1,h2,h3,h4,h5,h6{text-transform:capitalize}
 	.hero .slide-bg{object-position:70% center}
 	.hero .slide-inner{padding-top:36px;padding-bottom:116px}
 }
+
+/* v1.3.5: slideshow pause/play button */
+.hero .slider-toggle .i-play,.hero .slider-toggle[aria-pressed="true"] .i-pause{display:none}
+.hero .slider-toggle[aria-pressed="true"] .i-play{display:block}

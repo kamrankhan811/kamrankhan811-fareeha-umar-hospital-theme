@@ -43,13 +43,12 @@
 		items.forEach(function (el) { el.classList.add('is-visible'); });
 	}
 
-	// Hero slider: fade, arrows, dots, swipe, autoplay (paused on keyboard focus, off for reduced motion).
+	// Hero slider: fade, arrows, dots, swipe, pause button, autoplay (paused on keyboard focus). Reduced motion keeps autoplay; CSS drops the fade.
 	document.querySelectorAll('[data-slider]').forEach(function (root) {
 		var slides = root.querySelectorAll('.slide');
 		var dots = root.querySelectorAll('[data-dot]');
 		if (slides.length < 2) { return; }
 		var cur = 0, timer = null;
-		var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		var go = function (n) {
 			cur = (n + slides.length) % slides.length;
 			slides.forEach(function (s, i) {
@@ -60,9 +59,10 @@
 			});
 			dots.forEach(function (d, i) { if (i === cur) { d.setAttribute('aria-current', 'true'); } else { d.removeAttribute('aria-current'); } });
 		};
-		var paused = false;
+		var paused = false, held = false;
+		var toggle = root.querySelector('[data-toggle]');
 		var stop = function () { clearInterval(timer); timer = null; };
-		var play = function () { stop(); if (!still && !paused && !document.hidden) { timer = setInterval(function () { go(cur + 1); }, 6000); } };
+		var play = function () { stop(); if (!held && !paused && !document.hidden) { timer = setInterval(function () { go(cur + 1); }, 6000); } };
 		// A click or swipe moves the slide and restarts the 6 s timer. Keyboard focus pauses it; hover does not, so a resting mouse never freezes the slider.
 		var jump = function (n) { go(n); play(); };
 		root.querySelector('[data-prev]').addEventListener('click', function () { jump(cur - 1); });
@@ -71,6 +71,14 @@
 		root.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) { paused = true; stop(); } });
 		root.addEventListener('focusout', function (e) { if (!root.contains(e.relatedTarget)) { paused = false; play(); } });
 		document.addEventListener('visibilitychange', play);
+		if (toggle) {
+			toggle.addEventListener('click', function () {
+				held = !held;
+				toggle.setAttribute('aria-pressed', held ? 'true' : 'false');
+				toggle.setAttribute('aria-label', toggle.getAttribute(held ? 'data-label-play' : 'data-label-pause'));
+				if (held) { stop(); } else { paused = false; play(); }
+			});
+		}
 		var x0 = null;
 		root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
 		root.addEventListener('touchend', function (e) {

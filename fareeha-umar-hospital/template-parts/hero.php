@@ -80,6 +80,7 @@ $fuh_btn2  = '<a class="btn btn-outline btn-lg" href="' . esc_url( fuh_url( fuh_
 				<button type="button" data-dot="<?php echo (int) ( $fuh_d - 1 ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %d slide number */ __( 'Go to slide %d', 'fuh' ), $fuh_d ) ); ?>" <?php echo 1 === $fuh_d ? 'aria-current="true"' : ''; ?>></button>
 				<?php endfor; ?>
 			</div>
+			<button class="slider-arrow slider-toggle" type="button" data-toggle aria-pressed="false" aria-label="<?php esc_attr_e( 'Pause slideshow', 'fuh' ); ?>" data-label-play="<?php esc_attr_e( 'Play slideshow', 'fuh' ); ?>" data-label-pause="<?php esc_attr_e( 'Pause slideshow', 'fuh' ); ?>"><?php echo fuh_icon( 'pause', 18, 'i-pause' ) . fuh_icon( 'play', 18, 'i-play' ); // phpcs:ignore ?></button>
 			<button class="slider-arrow" type="button" data-next aria-label="<?php esc_attr_e( 'Next slide', 'fuh' ); ?>"><?php echo fuh_icon( 'chevron-right', 22 ); // phpcs:ignore ?></button>
 		</div>
 		<?php endif; ?>
