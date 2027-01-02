@@ -31,11 +31,11 @@ while ( have_posts() ) :
 				<?php endif; ?>
 			</aside>
 			<article class="entry-content">
-				<?php if ( $fuh_m( 'qualifications' ) ) : ?>
-				<p class="quals"><?php echo esc_html( $fuh_m( 'qualifications' ) ); ?></p>
-				<?php endif; ?>
 				<?php if ( $fuh_m( 'designation' ) ) : ?>
 				<p class="lead"><?php echo esc_html( $fuh_m( 'designation' ) ); ?></p>
+				<?php endif; ?>
+				<?php if ( $fuh_m( 'qualifications' ) ) : ?>
+				<p class="quals"><?php echo esc_html( $fuh_m( 'qualifications' ) ); ?></p>
 				<?php endif; ?>
 				<dl class="doctor-facts">
 					<?php

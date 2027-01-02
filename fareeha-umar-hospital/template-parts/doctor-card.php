@@ -22,11 +22,11 @@ $fuh_quals = get_post_meta( $fuh_doc->ID, '_fuh_qualifications', true );
 	</a>
 	<div class="doctor-info">
 		<h3><a href="<?php echo esc_url( get_permalink( $fuh_doc ) ); ?>"><?php echo esc_html( get_the_title( $fuh_doc ) ); ?></a><?php if ( $fuh_badge ) : ?> <span class="role-tag">(<?php echo esc_html( $fuh_badge ); ?>)</span><?php endif; ?></h3>
-		<?php if ( $fuh_quals ) : ?>
-		<p class="quals"><?php echo esc_html( $fuh_quals ); ?></p>
-		<?php endif; ?>
 		<?php if ( $fuh_desig ) : ?>
 		<p class="designation"><?php echo esc_html( $fuh_desig ); ?></p>
+		<?php endif; ?>
+		<?php if ( $fuh_quals ) : ?>
+		<p class="quals"><?php echo esc_html( $fuh_quals ); ?></p>
 		<?php endif; ?>
 	</div>
 </article>

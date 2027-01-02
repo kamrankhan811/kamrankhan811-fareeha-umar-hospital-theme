@@ -665,3 +665,9 @@ h1,h2,h3,h4,h5,h6{text-transform:capitalize}
 @media (prefers-reduced-motion:no-preference){.doctor-profile .doctor-photo.large::before{animation:fuh-spin 40s linear infinite}}
 @keyframes fuh-spin{to{transform:rotate(360deg)}}
 @media (max-width:400px){.doctor-profile .doctor-photo.large{width:250px;height:250px}}
+/* v1.5.5: keep the top of the head inside round photos */
+.doctor-profile .doctor-photo.large img,.doctors-grid .doctor-photo img,.leadership-section .doctor-photo img{object-position:50% 0}
+/* v1.5.5: job title first, qualifications below it (Kamran) */
+.doctor-info .designation+.quals{margin-top:8px}
+.doctor-profile .entry-content .lead{margin:0 0 4px}
+.doctor-profile .entry-content .lead+.quals{margin:0 0 18px}
