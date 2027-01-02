@@ -420,3 +420,54 @@ add_filter(
 		return $robots;
 	}
 );
+
+/* ---------- IndexNow (Bing, Copilot, Yandex and others learn about new or changed pages at once) ---------- */
+
+/** Public IndexNow key, created once. It is meant to be public: it only proves the pings come from this site. */
+function fuh_indexnow_key() {
+	$key = get_option( 'fuh_indexnow_key' );
+	if ( ! $key ) {
+		$key = strtolower( wp_generate_password( 32, false, false ) );
+		update_option( 'fuh_indexnow_key', $key, false );
+	}
+	return $key;
+}
+
+/** Serve /<key>.txt so search engines can verify the key. */
+function fuh_indexnow_keyfile() {
+	$key  = fuh_indexnow_key();
+	$path = wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	if ( '/' . $key . '.txt' === $path ) {
+		status_header( 200 );
+		header( 'Content-Type: text/plain; charset=utf-8' );
+		echo $key; // phpcs:ignore WordPress.Security.EscapeOutput
+		exit;
+	}
+}
+add_action( 'init', 'fuh_indexnow_keyfile', 0 );
+
+/** Ping IndexNow when a public page, service, doctor or article is published or updated. */
+function fuh_indexnow_ping( $new, $old, $post ) {
+	if ( 'publish' !== $new && 'publish' !== $old ) {
+		return;
+	}
+	if ( wp_is_post_revision( $post ) || ! in_array( $post->post_type, array( 'page', 'post', 'fuh_service', 'fuh_doctor' ), true ) ) {
+		return;
+	}
+	$url  = get_permalink( $post );
+	$host = wp_parse_url( home_url(), PHP_URL_HOST );
+	if ( ! $url || ! $host || in_array( $host, array( 'localhost', '127.0.0.1' ), true ) ) {
+		return;
+	}
+	$key = fuh_indexnow_key();
+	wp_remote_post(
+		'https://api.indexnow.org/indexnow',
+		array(
+			'blocking' => false,
+			'timeout'  => 3,
+			'headers'  => array( 'Content-Type' => 'application/json; charset=utf-8' ),
+			'body'     => wp_json_encode( array( 'host' => $host, 'key' => $key, 'keyLocation' => home_url( '/' . $key . '.txt' ), 'urlList' => array( $url, home_url( '/' ) ) ) ),
+		)
+	);
+}
+add_action( 'transition_post_status', 'fuh_indexnow_ping', 10, 3 );

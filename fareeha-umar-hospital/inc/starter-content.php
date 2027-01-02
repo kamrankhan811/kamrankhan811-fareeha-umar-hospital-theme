@@ -122,7 +122,7 @@ function fuh_starter_pages() {
 <h2>Before you visit</h2>
 <p>Please call to confirm the service you need, the relevant clinician’s availability, consultation timings, charges and any preparation or documents required. In an emergency, do not wait for a website form or email response.</p>
 <p>Please do not send detailed medical histories, CNIC numbers or medical documents through this form.</p>',
-			'Contact Fareeha Umar Hospital | Lodhran Hospital & Maternity Home',
+			'Contact Fareeha Umar Hospital Lodhran | Phone & Address',
 			'Contact Fareeha Umar Hospital & Maternity Home in Lodhran for emergency assistance, maternity enquiries, gynaecology consultations and hospital information.',
 		),
 		'frequently-asked-questions' => array(
@@ -200,7 +200,7 @@ function fuh_starter_services() {
 <p>Menopause may affect menstrual patterns, sleep, mood and bone health. Seek advice if symptoms are troublesome or if bleeding occurs after menopause.</p>
 <h2>When should you seek medical advice?</h2>
 <ul><li>Persistent or unusually heavy bleeding.</li><li>Severe or recurrent pelvic pain.</li><li>Repeated missed or irregular periods.</li><li>Unusual discharge, itching or irritation.</li><li>Difficulty conceiving or recurrent pregnancy loss.</li><li>Bleeding after menopause.</li><li>Any symptom that is severe, sudden or worsening.</li></ul>' . $confirm,
-			'Gynaecologist in Lodhran | Women’s Health at Fareeha Umar Hospital',
+			'Gynaecologist in Lodhran | Fareeha Umar Hospital',
 			'Looking for gynaecology care in Lodhran? Learn about menstrual concerns, PCOS, pelvic pain, fertility and menopause, and contact Fareeha Umar Hospital.',
 		),
 		'child-specialist-in-lodhran'     => array(
@@ -212,7 +212,7 @@ function fuh_starter_services() {
 <ul><li>Fever, cough, cold and ear pain.</li><li>Diarrhoea, vomiting or poor feeding.</li><li>Newborn check-ups and jaundice concerns.</li><li>Growth, weight and nutrition questions.</li><li>Vaccination advice.</li><li>Rashes, allergies and recurring infections.</li></ul>
 <h2>When a child needs urgent care</h2>
 <p>Seek emergency care immediately for difficulty breathing, a seizure, unusual drowsiness, signs of dehydration (no urine, very dry mouth), a newborn with fever, or any rapidly worsening illness.</p>' . $confirm,
-			'Child Specialist in Lodhran | Pediatrics at Fareeha Umar Hospital',
+			'Child Specialist in Lodhran | Fareeha Umar Hospital',
 			'Pediatric care for infants, children and adolescents in Lodhran. Contact Fareeha Umar Hospital to confirm child specialist availability and timings.',
 		),
 		'surgical-services-in-lodhran'    => array(
@@ -237,7 +237,7 @@ function fuh_starter_services() {
 <ul><li>Pain or burning while passing urine.</li><li>Blood in the urine.</li><li>Kidney or ureteric stone pain.</li><li>Frequent urination, urgency or difficulty passing urine.</li><li>Recurrent urinary tract infections.</li><li>Prostate-related symptoms in men.</li></ul>
 <h2>When to seek urgent care</h2>
 <p>Severe flank pain with fever or vomiting, inability to pass urine, or heavy bleeding in the urine require urgent medical assessment.</p>' . $confirm,
-			'Urology in Lodhran | Kidney & Urinary Care at Fareeha Umar Hospital',
+			'Urology in Lodhran | Kidney Care | Fareeha Umar Hospital',
 			'Assessment for kidney stones, urinary infections, prostate and bladder problems in Lodhran. Contact Fareeha Umar Hospital to confirm urology availability.',
 		),
 		'orthopaedics-in-lodhran'         => array(
@@ -249,7 +249,7 @@ function fuh_starter_services() {
 <ul><li>Fractures, sprains and sports injuries.</li><li>Knee, hip and shoulder pain.</li><li>Back and neck pain.</li><li>Arthritis and joint stiffness.</li><li>Bone health concerns, including after menopause.</li></ul>
 <h2>When to seek urgent care</h2>
 <p>A suspected broken bone, a deformed or very swollen limb, loss of sensation or a serious injury should be assessed urgently.</p>' . $confirm,
-			'Orthopaedics in Lodhran | Bone & Joint Care at Fareeha Umar Hospital',
+			'Orthopaedics in Lodhran | Fareeha Umar Hospital',
 			'Orthopaedic assessment for fractures, joint pain, back pain and arthritis in Lodhran. Contact Fareeha Umar Hospital to confirm availability.',
 		),
 		'ent-specialist-in-lodhran'       => array(
@@ -261,7 +261,7 @@ function fuh_starter_services() {
 <ul><li>Ear pain, discharge or hearing difficulty.</li><li>Recurrent sore throat or tonsillitis.</li><li>Blocked nose, sinusitis and nasal allergies.</li><li>Nosebleeds.</li><li>Snoring and breathing problems during sleep.</li><li>Hoarseness of voice.</li></ul>
 <h2>When to seek urgent care</h2>
 <p>Difficulty breathing or swallowing, a nosebleed that will not stop, sudden hearing loss or a foreign body in the ear or nose need prompt medical attention.</p>' . $confirm,
-			'ENT Specialist in Lodhran | Ear, Nose & Throat at Fareeha Umar Hospital',
+			'ENT Specialist in Lodhran | Fareeha Umar Hospital',
 			'Ear, nose and throat care in Lodhran for ear pain, tonsillitis, sinusitis and hearing problems. Contact Fareeha Umar Hospital to confirm ENT availability.',
 		),
 		'emergency-services-in-lodhran'   => array(
@@ -683,3 +683,36 @@ function fuh_upgrade_content_142() {
 	update_option( 'fuh_content_version', '1.4.2' );
 }
 add_action( 'admin_init', 'fuh_upgrade_content_142', 30 );
+
+/** One-time update (1.4.4): shorter SEO titles (under 60 characters) saved in page and service meta. */
+function fuh_upgrade_content_144() {
+	if ( version_compare( get_option( 'fuh_content_version', '0' ), '1.4.4', '>=' ) ) {
+		return;
+	}
+	$map = array(
+		'Gynaecologist in Lodhran | Women’s Health at Fareeha Umar Hospital' => 'Gynaecologist in Lodhran | Fareeha Umar Hospital',
+		'Child Specialist in Lodhran | Pediatrics at Fareeha Umar Hospital' => 'Child Specialist in Lodhran | Fareeha Umar Hospital',
+		'Urology in Lodhran | Kidney & Urinary Care at Fareeha Umar Hospital' => 'Urology in Lodhran | Kidney Care | Fareeha Umar Hospital',
+		'Orthopaedics in Lodhran | Bone & Joint Care at Fareeha Umar Hospital' => 'Orthopaedics in Lodhran | Fareeha Umar Hospital',
+		'ENT Specialist in Lodhran | Ear, Nose & Throat at Fareeha Umar Hospital' => 'ENT Specialist in Lodhran | Fareeha Umar Hospital',
+		'Contact Fareeha Umar Hospital | Lodhran Hospital & Maternity Home' => 'Contact Fareeha Umar Hospital Lodhran | Phone & Address',
+	);
+	foreach ( get_posts( array( 'post_type' => array( 'page', 'fuh_service' ), 'post_status' => 'any', 'numberposts' => -1 ) ) as $p ) {
+		$old = get_post_meta( $p->ID, '_fuh_seo_title', true );
+		if ( isset( $map[ $old ] ) ) {
+			update_post_meta( $p->ID, '_fuh_seo_title', wp_slash( $map[ $old ] ) );
+		}
+	}
+	// Tell IndexNow about every public URL once.
+	$urls = array( home_url( '/' ) );
+	foreach ( get_posts( array( 'post_type' => array( 'page', 'post', 'fuh_service', 'fuh_doctor' ), 'post_status' => 'publish', 'numberposts' => -1 ) ) as $p ) {
+		$urls[] = get_permalink( $p );
+	}
+	$host = wp_parse_url( home_url(), PHP_URL_HOST );
+	if ( function_exists( 'fuh_indexnow_key' ) && $host && ! in_array( $host, array( 'localhost', '127.0.0.1' ), true ) ) {
+		$key = fuh_indexnow_key();
+		wp_remote_post( 'https://api.indexnow.org/indexnow', array( 'timeout' => 5, 'headers' => array( 'Content-Type' => 'application/json; charset=utf-8' ), 'body' => wp_json_encode( array( 'host' => $host, 'key' => $key, 'keyLocation' => home_url( '/' . $key . '.txt' ), 'urlList' => array_values( array_unique( $urls ) ) ) ) ) );
+	}
+	update_option( 'fuh_content_version', '1.4.4' );
+}
+add_action( 'admin_init', 'fuh_upgrade_content_144', 40 );
