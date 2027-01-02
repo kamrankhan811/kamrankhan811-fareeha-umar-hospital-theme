@@ -34,6 +34,8 @@ function fuh_enqueue() {
 		)
 	);
 
+	wp_enqueue_script( 'fuh-ask', FUH_URI . '/assets/js/ask-us.js', array(), FUH_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+
 	// Block library CSS is only needed where block content is shown; keep it, but drop the global classic-theme styles.
 	wp_dequeue_style( 'classic-theme-styles' );
 }

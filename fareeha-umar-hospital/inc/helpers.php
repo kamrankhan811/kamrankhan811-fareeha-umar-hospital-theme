@@ -215,6 +215,22 @@ function fuh_hero_img( $id, $n, $alt ) {
 	return $html . '>';
 }
 
+/**
+ * 5-star patient reviews from the hospital's Google listing, word for word: [name, text].
+ * Read from Google Maps on 2 January 2027. Reviews by staff, owner replies and star-only ratings are left out.
+ */
+function fuh_reviews() {
+	return array(
+		array( 'Sadaf Gill', 'Experience is excellent. Staff boat cooperative ha. Dr. Fareeha ki diagnosis bhi achi han' ),
+		array( 'rana raza', 'The staff was very nice and polite and the environment was very beautiful. The doctor was also very cooperative. I would advise everyone to choose this hospital for their wife\'s delivery.' ),
+		array( 'F H', 'Dr.freeha umer very genius doctor...she is like a Angel for patients..mera case boht complicated tha but doctor fareeha NY boht achy tareeky sy usko Handel kia... hospital is very clean and stuff is very helpful and caring....I give 5 star for doctor fareeha umer and your hospital....she is very hamble lady I recommend doctor for all ladies..best gynecologist in lodhran and district bahawalpur.....' ),
+		array( 'abdul qayyum', 'It\'s a good facility for patients. The overall look of hospital is good, cleanliness is good and the behavior of hospital staff is also good.' ),
+		array( 'Hamid Raza', 'Clean and care. Staff\'s is co-operative. Good invirement for patients. Overall good and well.' ),
+		array( 'Sam Gill', 'Best service in Lodhran' ),
+		array( 'Malik Abid', 'Good hospital in Lodhran' ),
+	);
+}
+
 /** Social profiles that have a URL, keyed by icon name. */
 function fuh_socials() {
 	$out = array();

@@ -25,5 +25,6 @@ if ( 'page' === get_option( 'show_on_front' ) ) {
 }
 
 get_template_part( 'template-parts/appointment-band' );
+get_template_part( 'template-parts/reviews' );
 
 get_footer();

@@ -90,6 +90,29 @@
 		play();
 	});
 
+	// Google reviews slider: arrows scroll one card; autoplay every 5 s, paused while hovered or focused.
+	document.querySelectorAll('[data-reviews]').forEach(function (root) {
+		var track = root.querySelector('.reviews-track');
+		if (!track) { return; }
+		var step = function () { var c = track.querySelector('.review-card'); return c ? c.getBoundingClientRect().width + 24 : track.clientWidth; };
+		var atEnd = function () { return track.scrollLeft + track.clientWidth >= track.scrollWidth - 4; };
+		var move = function (dir) {
+			if (dir > 0 && atEnd()) { track.scrollTo({ left: 0, behavior: 'smooth' }); return; }
+			if (dir < 0 && track.scrollLeft <= 4) { track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' }); return; }
+			track.scrollBy({ left: dir * step(), behavior: 'smooth' });
+		};
+		var timer = null, hold = false;
+		var play = function () { clearInterval(timer); timer = hold || document.hidden ? null : setInterval(function () { move(1); }, 5000); };
+		root.querySelector('.reviews-prev').addEventListener('click', function () { move(-1); play(); });
+		root.querySelector('.reviews-next').addEventListener('click', function () { move(1); play(); });
+		root.addEventListener('mouseenter', function () { hold = true; play(); });
+		root.addEventListener('mouseleave', function () { hold = false; play(); });
+		track.addEventListener('focusin', function () { hold = true; play(); });
+		track.addEventListener('focusout', function () { hold = false; play(); });
+		document.addEventListener('visibilitychange', play);
+		play();
+	});
+
 	// Appointment form: block the closed weekday and show inline errors.
 	var closed = window.FUH ? parseInt(window.FUH.closedWeekday, 10) : 0;
 	document.querySelectorAll('.appt-form').forEach(function (form) {

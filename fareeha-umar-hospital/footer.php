@@ -11,7 +11,6 @@ $fuh_host  = wp_parse_url( home_url(), PHP_URL_HOST );
 </main>
 
 <footer class="site-footer">
-	<svg class="footer-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c240-40 480-40 720-10s480 30 720-10v40H0z" fill="currentColor"/></svg>
 	<div class="container footer-grid">
 		<div class="footer-brand">
 			<a class="brand brand-light" href="<?php echo esc_url( home_url( '/' ) ); ?>">
@@ -98,6 +97,7 @@ $fuh_host  = wp_parse_url( home_url(), PHP_URL_HOST );
 </footer>
 
 <?php if ( fuh_mod( 'show_whatsapp' ) && fuh_mod( 'whatsapp' ) ) : ?>
+<?php get_template_part( 'template-parts/ask-us' ); ?>
 <a class="whatsapp-float" href="<?php echo esc_url( fuh_whatsapp_url( __( 'Assalam o Alaikum, I would like information about an appointment.', 'fuh' ) ) ); ?>" target="_blank" rel="noopener" aria-label="<?php esc_attr_e( 'Chat with us on WhatsApp', 'fuh' ); ?>">
 	<?php echo fuh_icon( 'whatsapp', 30 ); // phpcs:ignore ?>
 </a>
