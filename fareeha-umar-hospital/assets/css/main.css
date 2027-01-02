@@ -648,3 +648,10 @@ h1,h2,h3,h4,h5,h6{text-transform:capitalize}
 .split-media .side-card{padding:28px;margin:24px 0 0}
 .split-media .side-card h2{margin:0 0 16px}
 .split-media .side-card .check-list{margin:0;gap:14px}
+
+/* v1.4.8: Contact info cards (Emergency, OPD, Address) and map heading */
+.info-card{height:100%}
+.info-card .pill-pink{text-decoration:none}
+.info-card .muted{margin:0}
+.map-title{margin:12px 0 22px}
+.appt-copy .side-card>:last-child{margin-bottom:0}
