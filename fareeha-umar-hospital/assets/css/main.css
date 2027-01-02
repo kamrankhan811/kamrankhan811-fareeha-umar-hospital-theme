@@ -657,16 +657,6 @@ h1,h2,h3,h4,h5,h6{text-transform:capitalize}
 .appt-copy .side-card>:last-child{margin-bottom:0}
 .section-title.doctors-heading{text-align:center}
 
-/* v1.5.4: doctor profile photo in a circle: gradient ring, white gap, soft glow and a dashed outer ring */
-.doctor-profile .doctor-photo.large{display:block;position:relative;width:280px;height:280px;max-width:100%;aspect-ratio:auto;box-sizing:border-box;margin:18px auto 34px;padding:7px;border:0;border-radius:50%;overflow:visible;background:conic-gradient(from 200deg,var(--pink),var(--blue),var(--pink));box-shadow:0 18px 40px rgba(216,17,89,.22),0 0 0 14px rgba(216,17,89,.06)}
-.doctor-profile .doctor-photo.large::before{content:"";position:absolute;inset:-22px;border-radius:50%;border:2px dashed rgba(16,59,115,.28);pointer-events:none}
-.doctor-profile .doctor-photo.large img,.doctor-profile .doctor-photo.large .initials{width:100%;height:100%;border-radius:50%;border:5px solid #fff;object-fit:cover;object-position:50% 18%;background:var(--pink-soft)}
-.doctor-profile .doctor-photo.large .initials{display:grid;place-items:center;box-sizing:border-box}
-@media (prefers-reduced-motion:no-preference){.doctor-profile .doctor-photo.large::before{animation:fuh-spin 40s linear infinite}}
-@keyframes fuh-spin{to{transform:rotate(360deg)}}
-@media (max-width:400px){.doctor-profile .doctor-photo.large{width:250px;height:250px}}
-/* v1.5.5: keep the top of the head inside round photos */
-.doctor-profile .doctor-photo.large img,.doctors-grid .doctor-photo img,.leadership-section .doctor-photo img{object-position:50% 0}
 /* v1.5.5: job title first, qualifications below it (Kamran) */
 .doctor-info .designation+.quals{margin-top:8px}
 .doctor-profile .entry-content .lead{margin:0 0 4px}
