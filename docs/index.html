@@ -19,7 +19,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preload" href="wp-content/themes/fareeha-umar-hospital/assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="wp-content/themes/fareeha-umar-hospital/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="wp-content/themes/fareeha-umar-hospital/assets/images/hero-maternity-care.webp" as="image" fetchpriority="high">
+<link rel="preload" as="image" fetchpriority="high" href="wp-content/themes/fareeha-umar-hospital/assets/images/hero/slide-1.webp" imagesrcset="./wp-content/themes/fareeha-umar-hospital/assets/images/hero/slide-1-1024.webp 1024w, ./wp-content/themes/fareeha-umar-hospital/assets/images/hero/slide-1.webp 1920w" imagesizes="100vw">
 <link rel="icon" href="wp-content/themes/fareeha-umar-hospital/assets/images/favicon-32.png" sizes="32x32">
 <link rel="icon" href="wp-content/themes/fareeha-umar-hospital/assets/images/favicon-512.png" sizes="512x512">
 <link rel="apple-touch-icon" href="wp-content/themes/fareeha-umar-hospital/assets/images/apple-touch-icon.png">
@@ -80,9 +80,9 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 
 <main id="main" class="site-main" tabindex="-1">
 <section class="hero" aria-roledescription="carousel" aria-label="Highlights">
-	<div class="container hero-slides" data-slider>
-		<div class="slide is-active" role="group" aria-roledescription="slide" aria-label="1 / 3">
-			<div class="hero-grid">
+	<div class="hero-slides" data-slider>
+		<div class="slide is-active" role="group" aria-roledescription="slide" aria-label="1 / 5">
+			<img src="wp-content/themes/fareeha-umar-hospital/assets/images/hero/slide-1.webp" srcset="wp-content/themes/fareeha-umar-hospital/assets/images/hero/slide-1-1024.webp 1024w, wp-content/themes/fareeha-umar-hospital/assets/images/hero/slide-1.webp 1920w" width="1920" height="800" class="slide-bg" alt="Newborn baby holding a parent’s finger" sizes="100vw" loading="eager" decoding="async" fetchpriority="high">			<div class="container slide-inner">
 				<div class="hero-copy">
 					<p class="eyebrow">Welcome to</p>
 					<h1 class="hero-title">
@@ -99,13 +99,11 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 						<a class="btn btn-pink btn-lg" href="appointment/index.html"><svg class="icon icon-calendar-check " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18m-12 6 2 2 4-4"/></svg> Book Online Appointment</a>
 						<a class="btn btn-outline btn-lg" href="contact-us/index.html"><svg class="icon icon-phone " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Contact Us</a>					</div>
 				</div>
-				<div class="hero-media">
-					<img src="wp-content/themes/fareeha-umar-hospital/assets/images/hero-maternity-care.webp" alt="Consultant gynecologist performing a pregnancy ultrasound at Fareeha Umar Hospital, Lodhran" loading="eager" decoding="async" width="1200" height="675" fetchpriority="high" class="hero-img">				</div>
 			</div>
 		</div>
 
-				<div class="slide" role="group" aria-roledescription="slide" aria-label="2 / 3" aria-hidden="true" inert>
-			<div class="hero-grid">
+				<div class="slide" role="group" aria-roledescription="slide" aria-label="2 / 5" aria-hidden="true" inert>
+			<img src="wp-content/themes/fareeha-umar-hospital/assets/images/hero/slide-2.webp" srcset="wp-content/themes/fareeha-umar-hospital/assets/images/hero/slide-2-1024.webp 1024w, wp-content/themes/fareeha-umar-hospital/assets/images/hero/slide-2.webp 1920w" width="1920" height="800" class="slide-bg" alt="Newborn baby resting in a hospital cot" sizes="100vw" loading="eager" decoding="async" fetchpriority="low">			<div class="container slide-inner">
 				<div class="hero-copy">
 										<p class="eyebrow">Maternity &amp; Antenatal Care</p>
 										<h2 class="hero-title slide-title">Caring for mothers at every stage of pregnancy</h2>
@@ -114,12 +112,10 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 												<a class="btn btn-pink btn-lg" href="appointment/index.html"><svg class="icon icon-calendar-check " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18m-12 6 2 2 4-4"/></svg> Book Antenatal Visit</a>
 												<a class="btn btn-outline btn-lg" href="contact-us/index.html"><svg class="icon icon-phone " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Contact Us</a>					</div>
 				</div>
-				<div class="hero-media">
-					<img src="wp-content/themes/fareeha-umar-hospital/assets/images/consultation.webp" alt="Caring for mothers at every stage of pregnancy" loading="lazy" decoding="async" width="1200" height="675" class="hero-img">				</div>
 			</div>
 		</div>
-				<div class="slide" role="group" aria-roledescription="slide" aria-label="3 / 3" aria-hidden="true" inert>
-			<div class="hero-grid">
+				<div class="slide" role="group" aria-roledescription="slide" aria-label="3 / 5" aria-hidden="true" inert>
+			<img src="wp-content/themes/fareeha-umar-hospital/assets/images/hero/slide-3.webp" srcset="wp-content/themes/fareeha-umar-hospital/assets/images/hero/slide-3-1024.webp 1024w, wp-content/themes/fareeha-umar-hospital/assets/images/hero/slide-3.webp 1920w" width="1920" height="800" class="slide-bg" alt="Pregnancy test, ultrasound scans and baby shoes" sizes="100vw" loading="eager" decoding="async" fetchpriority="low">			<div class="container slide-inner">
 				<div class="hero-copy">
 										<p class="eyebrow">Meet our Consultant</p>
 										<h2 class="hero-title slide-title">Dr. Fareeha Umar – Consultant Gynecologist &amp; IVF Specialist</h2>
@@ -128,17 +124,41 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 												<a class="btn btn-pink btn-lg" href="doctors/dr-fareeha-umar/index.html"><svg class="icon icon-calendar-check " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18m-12 6 2 2 4-4"/></svg> View Profile</a>
 												<a class="btn btn-outline btn-lg" href="contact-us/index.html"><svg class="icon icon-phone " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Contact Us</a>					</div>
 				</div>
-				<div class="hero-media">
-					<img src="wp-content/themes/fareeha-umar-hospital/assets/images/dr-fareeha-umar.webp" alt="Dr. Fareeha Umar – Consultant Gynecologist &amp; IVF Specialist" loading="lazy" decoding="async" width="600" height="800" class="hero-img hero-img-top">				</div>
+			</div>
+		</div>
+				<div class="slide" role="group" aria-roledescription="slide" aria-label="4 / 5" aria-hidden="true" inert>
+			<img src="wp-content/themes/fareeha-umar-hospital/assets/images/hero/slide-4.webp" srcset="wp-content/themes/fareeha-umar-hospital/assets/images/hero/slide-4-1024.webp 1024w, wp-content/themes/fareeha-umar-hospital/assets/images/hero/slide-4.webp 1920w" width="1920" height="800" class="slide-bg" alt="Ultrasound scan, ovulation test strips and medicines" sizes="100vw" loading="eager" decoding="async" fetchpriority="low">			<div class="container slide-inner">
+				<div class="hero-copy">
+										<p class="eyebrow">Fertility &amp; IVF Care</p>
+										<h2 class="hero-title slide-title">Support for couples trying to conceive</h2>
+					<p class="hero-text">Fertility assessment and IVF guidance with Dr. Fareeha Umar, Consultant Gynecologist &amp; IVF Specialist.</p>
+					<div class="btn-row">
+												<a class="btn btn-pink btn-lg" href="appointment/index.html"><svg class="icon icon-calendar-check " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18m-12 6 2 2 4-4"/></svg> Book Fertility Consultation</a>
+												<a class="btn btn-outline btn-lg" href="contact-us/index.html"><svg class="icon icon-phone " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Contact Us</a>					</div>
+				</div>
+			</div>
+		</div>
+				<div class="slide" role="group" aria-roledescription="slide" aria-label="5 / 5" aria-hidden="true" inert>
+			<img src="wp-content/themes/fareeha-umar-hospital/assets/images/hero/slide-5.webp" srcset="wp-content/themes/fareeha-umar-hospital/assets/images/hero/slide-5-1024.webp 1024w, wp-content/themes/fareeha-umar-hospital/assets/images/hero/slide-5.webp 1920w" width="1920" height="800" class="slide-bg" alt="Positive pregnancy test and a baby pacifier" sizes="100vw" loading="eager" decoding="async" fetchpriority="low">			<div class="container slide-inner">
+				<div class="hero-copy">
+										<p class="eyebrow">Pregnancy Care</p>
+										<h2 class="hero-title slide-title">Expecting? Start your pregnancy care early</h2>
+					<p class="hero-text">Pregnancy confirmation, early check-ups and care through every trimester. Emergency care 24/7.</p>
+					<div class="btn-row">
+												<a class="btn btn-pink btn-lg" href="services/pregnancy-care-in-lodhran/index.html"><svg class="icon icon-calendar-check " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18m-12 6 2 2 4-4"/></svg> Pregnancy &amp; Antenatal Care</a>
+												<a class="btn btn-outline btn-lg" href="contact-us/index.html"><svg class="icon icon-phone " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Contact Us</a>					</div>
+				</div>
 			</div>
 		</div>
 		
-				<div class="slider-controls">
+				<div class="container slider-controls">
 			<button class="slider-arrow" type="button" data-prev aria-label="Previous slide"><svg class="icon icon-chevron-right flip" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button>
 			<div class="slider-dots">
 								<button type="button" data-dot="0" aria-label="Go to slide 1" aria-current="true"></button>
 								<button type="button" data-dot="1" aria-label="Go to slide 2" ></button>
 								<button type="button" data-dot="2" aria-label="Go to slide 3" ></button>
+								<button type="button" data-dot="3" aria-label="Go to slide 4" ></button>
+								<button type="button" data-dot="4" aria-label="Go to slide 5" ></button>
 							</div>
 			<button class="slider-arrow" type="button" data-next aria-label="Next slide"><svg class="icon icon-chevron-right " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button>
 		</div>
@@ -374,8 +394,8 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 	
 	<form class="appt-form" method="post" action="./wp-admin/admin-post.php" novalidate>
 		<input type="hidden" name="action" value="fuh_appointment">
-		<input type="hidden" name="fuh_ts" value="1798814584">
-		<input type="hidden" id="fuh_appt_nonce" name="fuh_appt_nonce" value="8e5d186e60" /><input type="hidden" name="_wp_http_referer" value="/" />		<p class="hp" aria-hidden="true"><label>Website <input type="text" name="fuh_website" tabindex="-1" autocomplete="off"></label></p>
+		<input type="hidden" name="fuh_ts" value="1798880129">
+		<input type="hidden" id="fuh_appt_nonce" name="fuh_appt_nonce" value="a5e6bdd06c" /><input type="hidden" name="_wp_http_referer" value="/" />		<p class="hp" aria-hidden="true"><label>Website <input type="text" name="fuh_website" tabindex="-1" autocomplete="off"></label></p>
 
 		<div class="field">
 			<label for="fuh_name">Patient name <span aria-hidden="true">*</span></label>
@@ -409,7 +429,7 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 		</div>
 				<div class="field">
 			<label for="fuh_date">Preferred date <span aria-hidden="true">*</span></label>
-			<input id="fuh_date" name="fuh_date" type="date" required min="2027-01-01" max="2027-03-02" aria-describedby="fuh_date_help">
+			<input id="fuh_date" name="fuh_date" type="date" required min="2027-01-02" max="2027-03-03" aria-describedby="fuh_date_help">
 			<small id="fuh_date_help" class="help">OPD Daily, 12:00 PM – 03:00 PM &amp; 04:00 PM – 10:00 PM.</small>
 		</div>
 		<div class="field field-full">
@@ -467,7 +487,7 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 			<ul class="footer-contact">
 				<li><svg class="icon icon-phone " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+923006829575">+92 300 6829575</a></li>
 												<li><svg class="icon icon-whatsapp " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21l1.65-4.6A9 9 0 1 1 7.6 19.4Z"/><path d="M9 8.6c0 3.5 2.9 6.4 6.4 6.4l1.1-1.6-2.1-1-1 .8a5 5 0 0 1-2.6-2.6l.8-1-1-2.1Z"/></svg><a href="https://wa.me/923006829575" target="_blank" rel="noopener">+92 300 6829575 (WhatsApp)</a></li>
-												<li><svg class="icon icon-mail " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><a href="mailto:&#105;&#110;&#102;&#111;&#064;&#102;&#097;&#114;&#101;&#101;h&#097;&#117;m&#097;rh&#111;&#115;pita&#108;&#046;&#099;om">&#105;nf&#111;&#064;f&#097;&#114;ee&#104;a&#117;m&#097;r&#104;osp&#105;&#116;&#097;l&#046;&#099;&#111;m</a></li>
+												<li><svg class="icon icon-mail " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><a href="mailto:info&#064;f&#097;&#114;&#101;&#101;h&#097;&#117;m&#097;&#114;hosp&#105;ta&#108;.c&#111;m">&#105;&#110;fo&#064;&#102;&#097;reehaumar&#104;o&#115;p&#105;t&#097;&#108;.&#099;o&#109;</a></li>
 								<li><svg class="icon icon-globe " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg><a href="index.html">fareehaumarhospital.com</a></li>
 				<li><svg class="icon icon-map-pin " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Near THQ Level (Old Family &amp; Children) Hospital Lodhran</span></li>
 			</ul>

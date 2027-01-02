@@ -43,7 +43,7 @@
 		items.forEach(function (el) { el.classList.add('is-visible'); });
 	}
 
-	// Hero slider: fade, arrows, dots, swipe, autoplay (paused on hover/focus, off for reduced motion).
+	// Hero slider: fade, arrows, dots, swipe, autoplay (paused on keyboard focus, off for reduced motion).
 	document.querySelectorAll('[data-slider]').forEach(function (root) {
 		var slides = root.querySelectorAll('.slide');
 		var dots = root.querySelectorAll('[data-dot]');
@@ -60,20 +60,23 @@
 			});
 			dots.forEach(function (d, i) { if (i === cur) { d.setAttribute('aria-current', 'true'); } else { d.removeAttribute('aria-current'); } });
 		};
+		var paused = false;
 		var stop = function () { clearInterval(timer); timer = null; };
-		var play = function () { if (!still && !timer) { timer = setInterval(function () { go(cur + 1); }, 6000); } };
-		root.querySelector('[data-prev]').addEventListener('click', function () { stop(); go(cur - 1); });
-		root.querySelector('[data-next]').addEventListener('click', function () { stop(); go(cur + 1); });
-		dots.forEach(function (d) { d.addEventListener('click', function () { stop(); go(+d.getAttribute('data-dot')); }); });
-		root.addEventListener('mouseenter', stop);
-		root.addEventListener('mouseleave', play);
-		root.addEventListener('focusin', stop);
+		var play = function () { stop(); if (!still && !paused && !document.hidden) { timer = setInterval(function () { go(cur + 1); }, 6000); } };
+		// A click or swipe moves the slide and restarts the 6 s timer. Keyboard focus pauses it; hover does not, so a resting mouse never freezes the slider.
+		var jump = function (n) { go(n); play(); };
+		root.querySelector('[data-prev]').addEventListener('click', function () { jump(cur - 1); });
+		root.querySelector('[data-next]').addEventListener('click', function () { jump(cur + 1); });
+		dots.forEach(function (d) { d.addEventListener('click', function () { jump(+d.getAttribute('data-dot')); }); });
+		root.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) { paused = true; stop(); } });
+		root.addEventListener('focusout', function (e) { if (!root.contains(e.relatedTarget)) { paused = false; play(); } });
+		document.addEventListener('visibilitychange', play);
 		var x0 = null;
 		root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
 		root.addEventListener('touchend', function (e) {
 			if (x0 === null) { return; }
 			var dx = e.changedTouches[0].clientX - x0;
-			if (Math.abs(dx) > 50) { stop(); go(cur + (dx < 0 ? 1 : -1)); }
+			if (Math.abs(dx) > 50) { jump(cur + (dx < 0 ? 1 : -1)); }
 			x0 = null;
 		});
 		play();

@@ -19,11 +19,12 @@ function fuh_customizer_schema() {
 	}
 
 	$slides = array();
-	for ( $i = 2; $i <= 3; $i++ ) {
+	for ( $i = 2; $i <= 5; $i++ ) {
 		$slides[ "slide{$i}_eyebrow" ]   = array( "Slide {$i} small heading", 'text', 2 === $i ? 'Slide 1 is the Hero banner section. Leave a title empty to hide that slide.' : '' );
 		$slides[ "slide{$i}_title" ]     = array( "Slide {$i} title", 'text' );
 		$slides[ "slide{$i}_text" ]      = array( "Slide {$i} text", 'textarea' );
-		$slides[ "slide{$i}_image" ]     = array( "Slide {$i} image", 'image' );
+		$slides[ "slide{$i}_image" ]     = array( "Slide {$i} image", 'image', 2 === $i ? 'Upload 1920 × 800 px (WebP or JPG). Keep the subject in the right third; the left half sits under the text.' : '' );
+		$slides[ "slide{$i}_alt" ]       = array( "Slide {$i} image description (alt text)", 'text' );
 		$slides[ "slide{$i}_btn_label" ] = array( "Slide {$i} button label", 'text' );
 		$slides[ "slide{$i}_btn_url" ]   = array( "Slide {$i} button link", 'text' );
 	}
@@ -60,14 +61,14 @@ function fuh_customizer_schema() {
 				'hero_heading'    => array( 'Highlight heading', 'text', 'Wrap words in <em>…</em> to colour them pink.' ),
 				'hero_text'       => array( 'Intro text', 'textarea' ),
 				'hero_points'     => array( 'Check-list points (one per line)', 'textarea' ),
-				'hero_image'      => array( 'Hero image', 'image', 'Landscape, at least 1200 px wide, WebP preferred.' ),
+				'hero_image'      => array( 'Hero image (slide 1)', 'image', 'Upload 1920 × 800 px (WebP or JPG). Keep the subject in the right third; the left half sits under the text.' ),
 				'hero_btn1_label' => array( 'Primary button label', 'text' ),
 				'hero_btn1_url'   => array( 'Primary button link', 'text' ),
 				'hero_btn2_label' => array( 'Secondary button label', 'text' ),
 				'hero_btn2_url'   => array( 'Secondary button link', 'text' ),
 			),
 		),
-		'fuh_slides'     => array( __( 'Hero slider (slides 2–3)', 'fuh' ), $slides ),
+		'fuh_slides'     => array( __( 'Hero slider (slides 2–5)', 'fuh' ), $slides ),
 		'fuh_trust'      => array( __( 'Trust indicators', 'fuh' ), $trust ),
 		'fuh_opd'        => array(
 			__( 'OPD timings & location', 'fuh' ),

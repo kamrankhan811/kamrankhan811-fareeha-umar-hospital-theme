@@ -45,7 +45,7 @@ function fuh_preload() {
 	echo '<link rel="preload" href="' . esc_url( FUH_URI . '/assets/fonts/poppins-600.woff2' ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
 	echo '<link rel="preload" href="' . esc_url( FUH_URI . '/assets/fonts/poppins-400.woff2' ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
 	if ( is_front_page() && ! fuh_mod( 'hero_image' ) ) {
-		echo '<link rel="preload" href="' . esc_url( fuh_asset( 'images/hero-maternity-care.webp' ) ) . '" as="image" fetchpriority="high">' . "\n";
+		echo '<link rel="preload" as="image" fetchpriority="high" href="' . esc_url( fuh_asset( 'images/hero/slide-1.webp' ) ) . '" imagesrcset="' . esc_url( fuh_asset( 'images/hero/slide-1-1024.webp' ) ) . ' 1024w, ' . esc_url( fuh_asset( 'images/hero/slide-1.webp' ) ) . ' 1920w" imagesizes="100vw">' . "\n";
 	}
 }
 add_action( 'wp_head', 'fuh_preload', 2 );

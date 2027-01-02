@@ -1,25 +1,27 @@
 <?php
 /**
  * Homepage hero slider.
- * Slide 1 = "Hero banner" settings (holds the page H1). Slides 2–3 = "Hero slider" settings.
+ * Full-width photo slides with the text over a brand gradient on the left.
+ * Slide 1 = "Hero banner" settings (holds the page H1). Slides 2–5 = "Hero slider" settings.
  *
  * @package FUH
  */
 
 $fuh_points = array_filter( array_map( 'trim', explode( "\n", (string) fuh_mod( 'hero_points' ) ) ) );
 $fuh_extra  = array();
-foreach ( array( 2 => 'consultation.webp', 3 => 'dr-fareeha-umar.webp' ) as $fuh_n => $fuh_fallback ) {
+for ( $fuh_n = 2; $fuh_n <= 5; $fuh_n++ ) {
 	if ( fuh_mod( "slide{$fuh_n}_title" ) ) {
-		$fuh_extra[ $fuh_n ] = $fuh_fallback;
+		$fuh_extra[] = $fuh_n;
 	}
 }
 $fuh_total = 1 + count( $fuh_extra );
 $fuh_btn2  = '<a class="btn btn-outline btn-lg" href="' . esc_url( fuh_url( fuh_mod( 'hero_btn2_url' ) ) ) . '">' . fuh_icon( 'phone', 20 ) . ' ' . esc_html( fuh_mod( 'hero_btn2_label' ) ) . '</a>';
 ?>
 <section class="hero" aria-roledescription="carousel" aria-label="<?php esc_attr_e( 'Highlights', 'fuh' ); ?>">
-	<div class="container hero-slides" data-slider>
+	<div class="hero-slides" data-slider>
 		<div class="slide is-active" role="group" aria-roledescription="slide" aria-label="1 / <?php echo (int) $fuh_total; ?>">
-			<div class="hero-grid">
+			<?php echo fuh_hero_img( (int) fuh_mod( 'hero_image' ), 1, __( 'Newborn baby holding a parent’s finger', 'fuh' ) ); // phpcs:ignore ?>
+			<div class="container slide-inner">
 				<div class="hero-copy">
 					<p class="eyebrow"><?php echo esc_html( fuh_mod( 'hero_eyebrow' ) ); ?></p>
 					<h1 class="hero-title">
@@ -42,32 +44,17 @@ $fuh_btn2  = '<a class="btn btn-outline btn-lg" href="' . esc_url( fuh_url( fuh_
 						<?php echo $fuh_btn2; // phpcs:ignore -- escaped above ?>
 					</div>
 				</div>
-				<div class="hero-media">
-					<?php
-					echo fuh_img( // phpcs:ignore
-						(int) fuh_mod( 'hero_image' ),
-						'hero-maternity-care.webp',
-						array(
-							'alt'           => __( 'Consultant gynecologist performing a pregnancy ultrasound at Fareeha Umar Hospital, Lodhran', 'fuh' ),
-							'width'         => 1200,
-							'height'        => 675,
-							'loading'       => 'eager',
-							'fetchpriority' => 'high',
-							'class'         => 'hero-img',
-						)
-					);
-					?>
-				</div>
 			</div>
 		</div>
 
 		<?php
 		$fuh_i = 1;
-		foreach ( $fuh_extra as $fuh_n => $fuh_fallback ) :
+		foreach ( $fuh_extra as $fuh_n ) :
 			$fuh_i++;
 			?>
 		<div class="slide" role="group" aria-roledescription="slide" aria-label="<?php echo (int) $fuh_i . ' / ' . (int) $fuh_total; ?>" aria-hidden="true" inert>
-			<div class="hero-grid">
+			<?php echo fuh_hero_img( (int) fuh_mod( "slide{$fuh_n}_image" ), $fuh_n, fuh_mod( "slide{$fuh_n}_alt" ) ); // phpcs:ignore ?>
+			<div class="container slide-inner">
 				<div class="hero-copy">
 					<?php if ( fuh_mod( "slide{$fuh_n}_eyebrow" ) ) : ?>
 					<p class="eyebrow"><?php echo esc_html( fuh_mod( "slide{$fuh_n}_eyebrow" ) ); ?></p>
@@ -81,26 +68,12 @@ $fuh_btn2  = '<a class="btn btn-outline btn-lg" href="' . esc_url( fuh_url( fuh_
 						<?php echo $fuh_btn2; // phpcs:ignore -- escaped above ?>
 					</div>
 				</div>
-				<div class="hero-media">
-					<?php
-					echo fuh_img( // phpcs:ignore
-						(int) fuh_mod( "slide{$fuh_n}_image" ),
-						$fuh_fallback,
-						array(
-							'alt'    => fuh_mod( "slide{$fuh_n}_title" ),
-							'width'  => 3 === $fuh_n ? 600 : 1200,
-							'height' => 3 === $fuh_n ? 800 : 675,
-							'class'  => 3 === $fuh_n ? 'hero-img hero-img-top' : 'hero-img',
-						)
-					);
-					?>
-				</div>
 			</div>
 		</div>
 		<?php endforeach; ?>
 
 		<?php if ( $fuh_total > 1 ) : ?>
-		<div class="slider-controls">
+		<div class="container slider-controls">
 			<button class="slider-arrow" type="button" data-prev aria-label="<?php esc_attr_e( 'Previous slide', 'fuh' ); ?>"><?php echo fuh_icon( 'chevron-right', 22, 'flip' ); // phpcs:ignore ?></button>
 			<div class="slider-dots">
 				<?php for ( $fuh_d = 1; $fuh_d <= $fuh_total; $fuh_d++ ) : ?>

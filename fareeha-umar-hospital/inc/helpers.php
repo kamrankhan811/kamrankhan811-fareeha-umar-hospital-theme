@@ -43,19 +43,35 @@ function fuh_defaults() {
 		'hero_btn2_label'   => 'Contact Us',
 		'hero_btn2_url'     => '/contact-us/',
 
-		// Hero slides 2 and 3 (slide 1 is the main hero above). Empty title = slide hidden.
+		// Hero slides 2–5 (slide 1 is the main hero above). Empty title = slide hidden.
 		'slide2_eyebrow'    => 'Maternity & Antenatal Care',
 		'slide2_title'      => 'Caring for mothers at every stage of pregnancy',
 		'slide2_text'       => 'Antenatal check-ups, ultrasound, delivery planning and postnatal support, close to home in Lodhran.',
 		'slide2_image'      => 0,
+		'slide2_alt'        => 'Newborn baby resting in a hospital cot',
 		'slide2_btn_label'  => 'Book Antenatal Visit',
 		'slide2_btn_url'    => '/appointment/',
 		'slide3_eyebrow'    => 'Meet our Consultant',
 		'slide3_title'      => 'Dr. Fareeha Umar – Consultant Gynecologist & IVF Specialist',
 		'slide3_text'       => 'Women’s health, pregnancy and fertility consultations. OPD daily, 12 PM to 3 PM and 4 PM to 10 PM.',
 		'slide3_image'      => 0,
+		'slide3_alt'        => 'Pregnancy test, ultrasound scans and baby shoes',
 		'slide3_btn_label'  => 'View Profile',
 		'slide3_btn_url'    => '/doctors/dr-fareeha-umar/',
+		'slide4_eyebrow'    => 'Fertility & IVF Care',
+		'slide4_title'      => 'Support for couples trying to conceive',
+		'slide4_text'       => 'Fertility assessment and IVF guidance with Dr. Fareeha Umar, Consultant Gynecologist & IVF Specialist.',
+		'slide4_image'      => 0,
+		'slide4_alt'        => 'Ultrasound scan, ovulation test strips and medicines',
+		'slide4_btn_label'  => 'Book Fertility Consultation',
+		'slide4_btn_url'    => '/appointment/',
+		'slide5_eyebrow'    => 'Pregnancy Care',
+		'slide5_title'      => 'Expecting? Start your pregnancy care early',
+		'slide5_text'       => 'Pregnancy confirmation, early check-ups and care through every trimester. Emergency care 24/7.',
+		'slide5_image'      => 0,
+		'slide5_alt'        => 'Positive pregnancy test and a baby pacifier',
+		'slide5_btn_label'  => 'Pregnancy & Antenatal Care',
+		'slide5_btn_url'    => '/services/pregnancy-care-in-lodhran/',
 
 		// Trust indicators.
 		'trust1_title'      => '24/7 Hospital',
@@ -169,6 +185,30 @@ function fuh_img( $id, $fallback, $attr = array() ) {
 		return wp_get_attachment_image( $id, 'large', false, $attr );
 	}
 	$html = '<img src="' . esc_url( fuh_asset( 'images/' . $fallback ) ) . '"';
+	foreach ( $attr as $k => $v ) {
+		$html .= ' ' . esc_attr( $k ) . '="' . esc_attr( $v ) . '"';
+	}
+	return $html . '>';
+}
+
+/**
+ * Full-width hero slide photo: a Customizer image, or the theme's slide-N.webp (1920x800 + 1024 w).
+ * Slide 1 loads first; the rest load eagerly at low priority so the fade never shows a blank slide.
+ */
+function fuh_hero_img( $id, $n, $alt ) {
+	$attr = array(
+		'class'         => 'slide-bg',
+		'alt'           => (string) $alt,
+		'sizes'         => '100vw',
+		'loading'       => 'eager',
+		'decoding'      => 'async',
+		'fetchpriority' => 1 === $n ? 'high' : 'low',
+	);
+	if ( $id && wp_attachment_is_image( $id ) ) {
+		return wp_get_attachment_image( $id, 'full', false, $attr );
+	}
+	$base = 'images/hero/slide-' . (int) $n;
+	$html = '<img src="' . esc_url( fuh_asset( $base . '.webp' ) ) . '" srcset="' . esc_url( fuh_asset( $base . '-1024.webp' ) ) . ' 1024w, ' . esc_url( fuh_asset( $base . '.webp' ) ) . ' 1920w" width="1920" height="800"';
 	foreach ( $attr as $k => $v ) {
 		$html .= ' ' . esc_attr( $k ) . '="' . esc_attr( $v ) . '"';
 	}
