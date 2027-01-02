@@ -15,7 +15,7 @@ while ( have_posts() ) :
 	?>
 	<div class="section">
 		<div class="container">
-			<article class="entry-content narrow faq-list"><?php the_content(); ?></article>
+			<article class="entry-content faq-list"><?php the_content(); ?></article>
 		</div>
 	</div>
 	<?php
