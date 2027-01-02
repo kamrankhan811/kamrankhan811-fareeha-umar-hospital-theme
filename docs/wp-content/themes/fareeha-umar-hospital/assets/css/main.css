@@ -606,3 +606,11 @@ h1,h2,h3,h4,h5,h6{text-transform:capitalize}
 .doctors-grid .doctor-photo img,.doctors-grid .doctor-photo .initials{width:100%;height:100%;border-radius:50%;border:4px solid #fff;object-position:50% 18%;background:var(--pink-soft)}
 .doctors-grid .doctor-photo .initials{display:grid;place-items:center}
 @media (max-width:600px){.doctors-grid .doctor-card{border-left:0;border-top:4px solid var(--pink)}.doctors-grid .doctor-photo{width:140px;margin:0 auto}}
+
+/* v1.3.9: Doctors page text uses the full content width, left-aligned, even spacing */
+.doctors-page{padding-top:48px}
+.doctors-page .intro-block{max-width:none;margin:0 0 32px;text-align:left}
+.doctors-page .intro-block>*{max-width:none;text-align:left}
+.doctors-page .intro-block>:first-child{margin-top:0}
+.doctors-page .intro-block>:last-child{margin-bottom:0}
+.doctors-page .notice{margin:32px 0 0}

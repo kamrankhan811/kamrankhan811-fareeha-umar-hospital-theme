@@ -11,10 +11,10 @@ while ( have_posts() ) :
 	get_template_part( 'template-parts/page-hero' );
 	$fuh_docs = fuh_get_doctors();
 	?>
-	<div class="section">
+	<div class="section doctors-page">
 		<div class="container">
 			<?php if ( trim( get_the_content() ) ) : ?>
-			<div class="entry-content narrow intro-block"><?php the_content(); ?></div>
+			<div class="entry-content intro-block"><?php the_content(); ?></div>
 			<?php endif; ?>
 			<?php if ( $fuh_docs ) : ?>
 			<div class="doctors-grid">
