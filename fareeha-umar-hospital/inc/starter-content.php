@@ -204,7 +204,7 @@ function fuh_starter_services() {
 			'Looking for gynaecology care in Lodhran? Learn about menstrual concerns, PCOS, pelvic pain, fertility and menopause, and contact Fareeha Umar Hospital.',
 		),
 		'child-specialist-in-lodhran'     => array(
-			'Peads', 'baby', 1, 'publish',
+			'Child Specialist', 'baby', 1, 'publish',
 			'Specialized care for infants, children & adolescents.',
 			'<h2>Care for infants, children and adolescents</h2>
 <p>Children are not small adults: their illnesses, medicine doses and warning signs differ. A pediatric consultation helps assess a child’s symptoms, growth and development, and decide whether tests, treatment or referral are needed.</p>
@@ -716,3 +716,44 @@ function fuh_upgrade_content_144() {
 	update_option( 'fuh_content_version', '1.4.4' );
 }
 add_action( 'admin_init', 'fuh_upgrade_content_144', 40 );
+
+/**
+ * One-time update (1.5.0): confirmed facts from Kamran (2 Jan 2027) and Rank Math hand-over.
+ * - Additional phone +92 333 6364995 when none is saved.
+ * - Service "Peads" renamed "Child Specialist" (slug unchanged), also in menus.
+ * - Laboratory, Blood Bank and Pharmacy pages published (hospital confirmed these services).
+ * - With Rank Math active, the theme's SEO titles and descriptions are copied into empty Rank Math fields.
+ */
+function fuh_upgrade_content_150() {
+	if ( version_compare( get_option( 'fuh_content_version', '0' ), '1.5.0', '>=' ) ) {
+		return;
+	}
+	if ( '' === trim( (string) get_theme_mod( 'fuh_phone_secondary', '' ) ) ) {
+		set_theme_mod( 'fuh_phone_secondary', '+92 333 6364995' );
+	}
+	foreach ( get_posts( array( 'post_type' => array( 'fuh_service', 'nav_menu_item' ), 'post_status' => 'any', 'numberposts' => -1 ) ) as $p ) {
+		if ( 'Peads' === $p->post_title ) {
+			wp_update_post( array( 'ID' => $p->ID, 'post_title' => 'Child Specialist' ) );
+		}
+	}
+	foreach ( array( 'medical-laboratory-in-lodhran', 'blood-bank-in-lodhran', 'hospital-pharmacy-in-lodhran' ) as $slug ) {
+		$s = get_page_by_path( $slug, OBJECT, 'fuh_service' );
+		if ( $s && 'draft' === $s->post_status ) {
+			wp_update_post( array( 'ID' => $s->ID, 'post_status' => 'publish' ) );
+		}
+	}
+	if ( defined( 'RANK_MATH_VERSION' ) ) {
+		foreach ( get_posts( array( 'post_type' => array( 'page', 'fuh_service', 'fuh_doctor' ), 'post_status' => 'publish', 'numberposts' => -1 ) ) as $p ) {
+			$t = get_post_meta( $p->ID, '_fuh_seo_title', true );
+			$d = get_post_meta( $p->ID, '_fuh_seo_desc', true );
+			if ( $t && ! get_post_meta( $p->ID, 'rank_math_title', true ) ) {
+				update_post_meta( $p->ID, 'rank_math_title', wp_slash( $t ) );
+			}
+			if ( $d && ! get_post_meta( $p->ID, 'rank_math_description', true ) ) {
+				update_post_meta( $p->ID, 'rank_math_description', wp_slash( $d ) );
+			}
+		}
+	}
+	update_option( 'fuh_content_version', '1.5.0' );
+}
+add_action( 'admin_init', 'fuh_upgrade_content_150', 50 );

@@ -6,12 +6,7 @@
  */
 
 $fuh_services = fuh_get_services();
-$fuh_doctors  = array_filter(
-	fuh_get_doctors(),
-	function ( $d ) {
-		return (bool) get_post_meta( $d->ID, '_fuh_bookable', true );
-	}
-);
+$fuh_doctors  = fuh_get_doctors(); // All published doctors.
 $fuh_pre_doc  = isset( $_GET['doctor'] ) ? absint( $_GET['doctor'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification
 $fuh_pre_srv  = isset( $_GET['service'] ) ? absint( $_GET['service'] ) : ( is_singular( 'fuh_service' ) ? get_queried_object_id() : 0 ); // phpcs:ignore WordPress.Security.NonceVerification
 $fuh_sent     = isset( $_GET['appt'] ) && 'sent' === $_GET['appt']; // phpcs:ignore WordPress.Security.NonceVerification

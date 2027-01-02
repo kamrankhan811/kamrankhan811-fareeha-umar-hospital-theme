@@ -204,6 +204,12 @@ function fuh_schema_hospital() {
 	if ( fuh_mod( 'email' ) ) {
 		$data['email'] = fuh_mod( 'email' );
 	}
+	if ( fuh_mod( 'founded' ) ) {
+		$data['foundingDate'] = fuh_mod( 'founded' );
+	}
+	if ( fuh_mod( 'phone_secondary' ) ) {
+		$data['telephone'] = array( fuh_mod( 'phone_primary' ), fuh_mod( 'phone_secondary' ) );
+	}
 	if ( fuh_mod( 'geo_lat' ) && fuh_mod( 'geo_lng' ) ) {
 		$data['geo'] = array( '@type' => 'GeoCoordinates', 'latitude' => (float) fuh_mod( 'geo_lat' ), 'longitude' => (float) fuh_mod( 'geo_lng' ) );
 	}
@@ -235,6 +241,49 @@ function fuh_extract_faqs( $html ) {
 	return $faqs;
 }
 
+/** Title without HTML entities, for JSON-LD. */
+function fuh_plain_title( $id ) {
+	return html_entity_decode( wp_strip_all_tags( get_the_title( $id ) ), ENT_QUOTES, 'UTF-8' );
+}
+
+/** Short hospital object for provider / worksFor fields (full entity lives on the home page). */
+function fuh_schema_hospital_ref() {
+	$h = fuh_schema_hospital();
+	return array(
+		'@type'     => 'Hospital',
+		'@id'       => $h['@id'],
+		'name'      => $h['name'],
+		'url'       => $h['url'],
+		'telephone' => fuh_mod( 'phone_primary' ),
+		'address'   => $h['address'],
+	);
+}
+
+/**
+ * Rank Math: drop its author Person (it exposed the admin login name), the Article type on
+ * pages that are not articles, and its BreadcrumbList (the theme outputs one).
+ */
+add_filter(
+	'rank_math/json_ld',
+	function ( $data ) {
+		if ( ! is_array( $data ) ) {
+			return $data;
+		}
+		foreach ( $data as $key => $entity ) {
+			$types = is_array( $entity ) && isset( $entity['@type'] ) ? (array) $entity['@type'] : array();
+			if ( array_intersect( $types, array( 'Person', 'BreadcrumbList' ) ) || ( array_intersect( $types, array( 'Article', 'BlogPosting', 'NewsArticle' ) ) && ! is_singular( 'post' ) ) ) {
+				unset( $data[ $key ] );
+				continue;
+			}
+			if ( is_array( $entity ) && isset( $entity['author'] ) ) {
+				unset( $data[ $key ]['author'] );
+			}
+		}
+		return $data;
+	},
+	99
+);
+
 function fuh_schema_graph() {
 	$graph = array();
 	$own   = ! fuh_seo_plugin_active();
@@ -247,9 +296,10 @@ function fuh_schema_graph() {
 		$id  = get_queried_object_id();
 		$doc = array(
 			'@type'               => 'Physician',
-			'name'                => get_the_title( $id ),
+			'name'                => fuh_plain_title( $id ),
 			'url'                 => get_permalink( $id ),
-			'hospitalAffiliation' => array( '@id' => home_url( '/#hospital' ), '@type' => 'Hospital', 'name' => fuh_name() ),
+			'hospitalAffiliation' => fuh_schema_hospital_ref(),
+			'worksFor'            => fuh_schema_hospital_ref(),
 			'address'             => fuh_schema_hospital()['address'],
 			'telephone'           => fuh_mod( 'phone_primary' ),
 		);
@@ -260,6 +310,13 @@ function fuh_schema_graph() {
 		if ( $spec ) {
 			$doc['description'] = $spec;
 		}
+		$role = strtolower( get_post_meta( $id, '_fuh_designation', true ) . ' ' . get_post_meta( $id, '_fuh_qualifications', true ) );
+		if ( false !== strpos( $role, 'gyn' ) ) {
+			$doc['medicalSpecialty'] = array( 'Gynecologic', 'Obstetric' );
+		}
+		if ( get_post_meta( $id, '_fuh_designation', true ) ) {
+			$doc['jobTitle'] = get_post_meta( $id, '_fuh_designation', true );
+		}
 		$pmdc = get_post_meta( $id, '_fuh_pmdc', true );
 		if ( $pmdc ) {
 			$doc['identifier'] = array( '@type' => 'PropertyValue', 'propertyID' => 'PMDC', 'value' => $pmdc );
@@ -267,15 +324,28 @@ function fuh_schema_graph() {
 		$graph[] = $doc;
 	}
 
-	if ( $own && is_singular( 'fuh_service' ) ) {
+	if ( is_singular( 'fuh_service' ) ) {
 		$id      = get_queried_object_id();
+		$desc    = html_entity_decode( wp_strip_all_tags( get_the_excerpt( $id ) ), ENT_QUOTES, 'UTF-8' );
 		$graph[] = array(
 			'@type'        => 'MedicalWebPage',
-			'name'         => get_the_title( $id ),
+			'@id'          => get_permalink( $id ) . '#webpage',
+			'name'         => fuh_plain_title( $id ),
 			'url'          => get_permalink( $id ),
-			'description'  => fuh_meta_description(),
+			'description'  => $desc,
 			'lastReviewed' => get_the_modified_date( 'Y-m-d', $id ),
-			'publisher'    => array( '@id' => home_url( '/#hospital' ), '@type' => 'Hospital', 'name' => fuh_name() ),
+			'publisher'    => fuh_schema_hospital_ref(),
+			'mainEntity'   => array( '@id' => get_permalink( $id ) . '#service' ),
+		);
+		$graph[] = array(
+			'@type'       => 'Service',
+			'@id'         => get_permalink( $id ) . '#service',
+			'name'        => fuh_plain_title( $id ) . ' in Lodhran',
+			'serviceType' => fuh_plain_title( $id ),
+			'description' => $desc,
+			'url'         => get_permalink( $id ),
+			'provider'    => fuh_schema_hospital_ref(),
+			'areaServed'  => array( '@type' => 'City', 'name' => 'Lodhran' ),
 		);
 	}
 
@@ -284,7 +354,7 @@ function fuh_schema_graph() {
 		$post    = get_post( $id );
 		$article = array(
 			'@type'         => 'Article',
-			'headline'      => get_the_title( $id ),
+			'headline'      => fuh_plain_title( $id ),
 			'datePublished' => get_the_date( 'c', $id ),
 			'dateModified'  => get_the_modified_date( 'c', $id ),
 			'author'        => array( '@type' => 'Person', 'name' => get_the_author_meta( 'display_name', $post->post_author ) ),
@@ -304,12 +374,12 @@ function fuh_schema_graph() {
 		}
 	}
 
-	if ( $own ) {
+	if ( ! is_front_page() ) {
 		$items = fuh_breadcrumb_items();
 		if ( count( $items ) > 1 ) {
 			$list = array();
 			foreach ( $items as $i => $item ) {
-				$el = array( '@type' => 'ListItem', 'position' => $i + 1, 'name' => $item[0] );
+				$el = array( '@type' => 'ListItem', 'position' => $i + 1, 'name' => html_entity_decode( wp_strip_all_tags( $item[0] ), ENT_QUOTES, 'UTF-8' ) );
 				if ( $item[1] ) {
 					$el['item'] = $item[1];
 				}
@@ -367,6 +437,12 @@ function fuh_llms_txt() {
 	$out[] = '';
 	$out[] = '- Address: ' . fuh_mod( 'address' );
 	$out[] = '- Phone / WhatsApp: ' . fuh_mod( 'phone_primary' );
+	if ( fuh_mod( 'phone_secondary' ) ) {
+		$out[] = '- Additional phone: ' . fuh_mod( 'phone_secondary' );
+	}
+	if ( fuh_mod( 'founded' ) ) {
+		$out[] = '- Opened: ' . wp_date( 'j F Y', strtotime( fuh_mod( 'founded' ) ) );
+	}
 	if ( fuh_mod( 'email' ) ) {
 		$out[] = '- Email: ' . fuh_mod( 'email' );
 	}
@@ -390,7 +466,7 @@ function fuh_llms_txt() {
 		foreach ( $items as $item ) {
 			$desc  = html_entity_decode( wp_strip_all_tags( get_the_excerpt( $item ) ), ENT_QUOTES, 'UTF-8' );
 			if ( 'fuh_doctor' === $item->post_type ) {
-				$desc = implode( ', ', array_filter( array( get_post_meta( $item->ID, '_fuh_role_label', true ), get_post_meta( $item->ID, '_fuh_qualifications', true ), get_post_meta( $item->ID, '_fuh_designation', true ) ) ) );
+				$desc = implode( ', ', array_filter( array( get_post_meta( $item->ID, '_fuh_qualifications', true ), get_post_meta( $item->ID, '_fuh_designation', true ) ) ) );
 			}
 			$out[] = '- [' . html_entity_decode( get_the_title( $item ), ENT_QUOTES, 'UTF-8' ) . '](' . get_permalink( $item ) . ')' . ( $desc ? ': ' . $desc : '' );
 		}
@@ -406,18 +482,6 @@ add_action(
 		header( 'Content-Type: text/plain; charset=utf-8' );
 		echo fuh_llms_txt(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- plain text.
 		exit;
-	}
-);
-
-/** Health Articles page stays out of search results until it has at least one article. */
-add_filter(
-	'wp_robots',
-	function ( $robots ) {
-		if ( is_home() && ! is_front_page() && ! have_posts() ) {
-			$robots['noindex'] = true;
-			$robots['follow']  = true;
-		}
-		return $robots;
 	}
 );
 
@@ -471,3 +535,107 @@ function fuh_indexnow_ping( $new, $old, $post ) {
 	);
 }
 add_action( 'transition_post_status', 'fuh_indexnow_ping', 10, 3 );
+
+/* ---------- v1.5.0: Rank Math share image, empty placeholder pages, root favicon ---------- */
+
+/** Rank Math: use the theme's share image where a page has no image of its own. */
+function fuh_rm_default_image( $image ) {
+	if ( is_singular() && has_post_thumbnail() ) {
+		return;
+	}
+	if ( is_object( $image ) && method_exists( $image, 'add_image' ) ) {
+		$image->add_image( fuh_asset( 'images/og-fuh-2027.jpg' ) );
+	}
+}
+add_action( 'rank_math/opengraph/facebook/add_additional_images', 'fuh_rm_default_image' );
+add_action( 'rank_math/opengraph/twitter/add_additional_images', 'fuh_rm_default_image' );
+
+/**
+ * True for a page that is only a placeholder: the Gallery with no images, or the
+ * Health Articles page with no published articles. Such pages get noindex and stay
+ * out of the sitemap, and return by themselves once they have content.
+ *
+ * @param int $id Page ID.
+ */
+function fuh_is_placeholder_page( $id ) {
+	$id = (int) $id;
+	if ( ! $id ) {
+		return false;
+	}
+	if ( (int) get_option( 'page_for_posts' ) === $id ) {
+		return 0 === (int) wp_count_posts( 'post' )->publish;
+	}
+	if ( 'templates/gallery.php' === get_page_template_slug( $id ) ) {
+		return false === stripos( (string) get_post_field( 'post_content', $id ), '<img' );
+	}
+	return false;
+}
+
+function fuh_current_is_placeholder() {
+	if ( is_home() && ! is_front_page() ) {
+		return fuh_is_placeholder_page( get_option( 'page_for_posts' ) );
+	}
+	return is_page() && fuh_is_placeholder_page( get_queried_object_id() );
+}
+
+add_filter(
+	'wp_robots',
+	function ( $robots ) {
+		if ( fuh_current_is_placeholder() ) {
+			$robots['noindex'] = true;
+			$robots['follow']  = true;
+		}
+		return $robots;
+	}
+);
+add_filter(
+	'rank_math/frontend/robots',
+	function ( $robots ) {
+		if ( fuh_current_is_placeholder() ) {
+			$robots['index']  = 'noindex';
+			$robots['follow'] = 'follow';
+		}
+		return $robots;
+	}
+);
+add_filter(
+	'rank_math/sitemap/entry',
+	function ( $url, $type, $post ) {
+		return ( 'post' === $type && is_object( $post ) && 'page' === $post->post_type && fuh_is_placeholder_page( $post->ID ) ) ? false : $url;
+	},
+	10,
+	3
+);
+add_filter(
+	'wp_sitemaps_posts_query_args',
+	function ( $args, $post_type ) {
+		if ( 'page' === $post_type ) {
+			$skip = array();
+			foreach ( get_pages() as $p ) {
+				if ( fuh_is_placeholder_page( $p->ID ) ) {
+					$skip[] = $p->ID;
+				}
+			}
+			if ( $skip ) {
+				$args['post__not_in'] = isset( $args['post__not_in'] ) ? array_merge( (array) $args['post__not_in'], $skip ) : $skip;
+			}
+		}
+		return $args;
+	},
+	10,
+	2
+);
+
+/** Serve /favicon.ico from the theme (WordPress routes it here when no file exists at the web root). */
+add_action(
+	'do_faviconico',
+	function () {
+		$file = FUH_DIR . '/assets/images/favicon.ico';
+		if ( is_readable( $file ) ) {
+			header( 'Content-Type: image/x-icon' );
+			header( 'Cache-Control: public, max-age=604800' );
+			readfile( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+			exit;
+		}
+	}
+);

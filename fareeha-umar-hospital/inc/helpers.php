@@ -23,7 +23,8 @@ function fuh_defaults() {
 
 		// Contact. Phones come from public listings quoted in the content brief.
 		'phone_primary'     => '+92 300 6829575',
-		'phone_secondary'   => '',
+		'phone_secondary'   => '+92 333 6364995',
+		'founded'           => '2018-01-01',
 		'whatsapp'          => '+92 300 6829575',
 		'email'             => 'info@fareehaumarhospital.com',
 		'address'           => 'Near THQ Level (Old Family & Children) Hospital Lodhran',
