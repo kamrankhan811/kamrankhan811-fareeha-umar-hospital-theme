@@ -757,3 +757,21 @@ function fuh_upgrade_content_150() {
 	update_option( 'fuh_content_version', '1.5.0' );
 }
 add_action( 'admin_init', 'fuh_upgrade_content_150', 50 );
+
+/** One-time update (1.5.1): with Rank Math, copy the theme's home page title and description into empty Rank Math fields. */
+function fuh_upgrade_content_151() {
+	if ( version_compare( get_option( 'fuh_content_version', '0' ), '1.5.1', '>=' ) ) {
+		return;
+	}
+	$front = (int) get_option( 'page_on_front' );
+	if ( $front && defined( 'RANK_MATH_VERSION' ) ) {
+		if ( fuh_mod( 'seo_home_title' ) && ! get_post_meta( $front, 'rank_math_title', true ) ) {
+			update_post_meta( $front, 'rank_math_title', wp_slash( fuh_mod( 'seo_home_title' ) ) );
+		}
+		if ( fuh_mod( 'seo_home_desc' ) && ! get_post_meta( $front, 'rank_math_description', true ) ) {
+			update_post_meta( $front, 'rank_math_description', wp_slash( wp_strip_all_tags( fuh_mod( 'seo_home_desc' ) ) ) );
+		}
+	}
+	update_option( 'fuh_content_version', '1.5.1' );
+}
+add_action( 'admin_init', 'fuh_upgrade_content_151', 60 );

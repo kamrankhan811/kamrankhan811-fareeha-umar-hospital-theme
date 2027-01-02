@@ -639,3 +639,18 @@ add_action(
 		}
 	}
 );
+
+/** Rank Math: drop the "Written by <login>" share data, which shows the admin login name. */
+add_filter(
+	'rank_math/opengraph/slack_enhanced_data',
+	function ( $data ) {
+		if ( is_array( $data ) ) {
+			foreach ( array_keys( $data ) as $label ) {
+				if ( false !== stripos( (string) $label, 'written' ) ) {
+					unset( $data[ $label ] );
+				}
+			}
+		}
+		return $data;
+	}
+);
