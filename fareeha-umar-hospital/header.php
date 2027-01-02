@@ -47,7 +47,7 @@
 				)
 			);
 			?>
-			<a class="btn btn-blue nav-cta" href="<?php echo esc_url( fuh_url( fuh_mod( 'hero_btn1_url' ) ) ); ?>"><?php echo fuh_icon( 'calendar-check', 18 ); // phpcs:ignore ?> <?php esc_html_e( 'Book Appointment', 'fuh' ); ?></a>
+			<a class="btn btn-blue nav-cta" href="<?php echo esc_url( fuh_url( fuh_mod( 'hero_btn1_url' ) ) ); ?>"><?php echo fuh_icon( 'calendar-check', 18 ); // phpcs:ignore ?> <?php esc_html_e( 'Book An Appointment', 'fuh' ); ?></a>
 		</nav>
 
 		<div class="header-actions">

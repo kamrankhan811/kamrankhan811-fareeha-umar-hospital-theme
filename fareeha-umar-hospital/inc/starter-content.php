@@ -107,7 +107,7 @@ function fuh_starter_pages() {
 			'Find information about doctors and consultants at Fareeha Umar Hospital in Lodhran. Contact the hospital to confirm specialties and consultation timings.',
 		),
 		'appointment'                => array(
-			'Book Appointment',
+			'Book An Appointment',
 			'templates/appointment.php',
 			'<p>Request an OPD appointment online. Choose the department and your preferred date; our front desk will call you to confirm the time and the doctor available.</p>
 <p>Please bring previous prescriptions, investigation and ultrasound reports, and a list of the medicines you currently take.</p>',
@@ -669,3 +669,17 @@ function fuh_upgrade_content_126() {
 	update_option( 'fuh_content_version', '1.3.2' );
 }
 add_action( 'admin_init', 'fuh_upgrade_content_126', 20 );
+
+/** One-time update (1.4.2): "Book Appointment" becomes "Book An Appointment" in saved page and menu titles. */
+function fuh_upgrade_content_142() {
+	if ( version_compare( get_option( 'fuh_content_version', '0' ), '1.4.2', '>=' ) ) {
+		return;
+	}
+	foreach ( get_posts( array( 'post_type' => array( 'page', 'nav_menu_item' ), 'post_status' => 'any', 'numberposts' => -1 ) ) as $p ) {
+		if ( 'Book Appointment' === $p->post_title ) {
+			wp_update_post( array( 'ID' => $p->ID, 'post_title' => 'Book An Appointment' ) );
+		}
+	}
+	update_option( 'fuh_content_version', '1.4.2' );
+}
+add_action( 'admin_init', 'fuh_upgrade_content_142', 30 );

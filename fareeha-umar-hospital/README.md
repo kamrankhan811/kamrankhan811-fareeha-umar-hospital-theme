@@ -6,7 +6,7 @@ Lightweight custom WordPress theme. No page builder, no jQuery, self-hosted Popp
 1. WordPress 6.3+ (latest recommended), PHP 7.4+.
 2. Appearance > Themes > Add New > Upload Theme > `fareeha-umar-hospital.zip` > Activate.
 3. On activation the theme creates (only once, never overwriting existing pages):
-   - Pages: Home (front page), About Us, Our Services, Our Doctors, Book Appointment, Contact Us, FAQs, Gallery, Health Articles (blog), Privacy Policy, with SEO titles/descriptions from the content brief.
+   - Pages: Home (front page), About Us, Our Services, Our Doctors, Book An Appointment, Contact Us, FAQs, Gallery, Health Articles (blog), Privacy Policy, with SEO titles/descriptions from the content brief.
    - 15 Services (6 shown on the homepage). Normal Delivery, C-Section, General Medicine, Laboratory, Blood Bank and Pharmacy are **drafts** until each department confirms scope.
    - Doctors: Dr. Fareeha Umar (with photo) and Dr. Umar Farooq (leadership).
    - Primary and Footer menus.

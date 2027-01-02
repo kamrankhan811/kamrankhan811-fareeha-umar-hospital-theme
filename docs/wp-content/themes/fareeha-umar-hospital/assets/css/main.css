@@ -631,3 +631,7 @@ h1,h2,h3,h4,h5,h6{text-transform:capitalize}
 	.ask-open span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 	.ask-panel{right:10px;left:10px;width:auto;bottom:142px;height:min(520px,calc(100vh - 160px));height:min(520px,calc(100dvh - 160px))}
 }
+
+/* v1.4.2: longer "Book An Appointment" label stays on one line */
+.nav-cta,.primary-nav .menu>li>a{white-space:nowrap}
+@media (max-width:1240px){.nav-cta{padding-left:16px;padding-right:16px;font-size:15px}.primary-nav .menu>li>a{padding-left:9px;padding-right:9px}}

@@ -114,7 +114,7 @@
 		window.setTimeout(function () { add('bot', A[key][lang]); }, 250);
 	};
 
-	[['Timings', 'timing'], ['Book appointment', 'book'], ['Location', 'location'], ['Services', 'services'], ['Doctors', 'doctors'], ['Fertility & IVF', 'fertility'], ['Fees', 'fees'], ['Emergency', 'emergency'], ['Roman Urdu: Timing kya hai?', 'ur']].forEach(function (c) {
+	[['Timings', 'timing'], ['Book an appointment', 'book'], ['Location', 'location'], ['Services', 'services'], ['Doctors', 'doctors'], ['Fertility & IVF', 'fertility'], ['Fees', 'fees'], ['Emergency', 'emergency'], ['Roman Urdu: Timing kya hai?', 'ur']].forEach(function (c) {
 		var b = document.createElement('button');
 		b.type = 'button';
 		b.textContent = c[0];
