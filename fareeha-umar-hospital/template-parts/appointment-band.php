@@ -7,10 +7,12 @@
 
 ?>
 <section class="section appt-section" aria-label="<?php esc_attr_e( 'Online appointment', 'fuh' ); ?>">
+	<div class="container appt-head reveal">
+		<p class="eyebrow"><?php esc_html_e( 'Online appointment', 'fuh' ); ?></p>
+		<h2 class="section-title appt-heading"><?php esc_html_e( 'Request a visit in under a minute', 'fuh' ); ?></h2>
+	</div>
 	<div class="container appt-grid">
 		<div class="appt-copy reveal">
-			<p class="eyebrow"><?php esc_html_e( 'Online appointment', 'fuh' ); ?></p>
-			<h2 class="section-title left"><?php esc_html_e( 'Request a visit in under a minute', 'fuh' ); ?></h2>
 			<p><?php esc_html_e( 'Send your preferred date and department. Our front desk will call you to confirm the time and the doctor available.', 'fuh' ); ?></p>
 			<ul class="check-list">
 				<li><?php echo fuh_icon( 'check', 18 ); // phpcs:ignore ?> <?php echo esc_html( fuh_mod( 'opd_days' ) . ': ' . fuh_mod( 'opd_hours' ) ); ?></li>

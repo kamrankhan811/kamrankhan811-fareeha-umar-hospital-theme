@@ -635,3 +635,11 @@ h1,h2,h3,h4,h5,h6{text-transform:capitalize}
 /* v1.4.2: longer "Book An Appointment" label stays on one line */
 .nav-cta,.primary-nav .menu>li>a{white-space:nowrap}
 @media (max-width:1240px){.nav-cta{padding-left:16px;padding-right:16px;font-size:15px}.primary-nav .menu>li>a{padding-left:9px;padding-right:9px}}
+
+/* v1.4.6: appointment section label centred with a line each side, plain centred heading */
+.appt-head{text-align:center;margin-bottom:28px}
+.appt-head .eyebrow{justify-content:center}
+.appt-head .eyebrow::before{content:"";height:1.5px;width:60px;background:var(--pink)}
+.appt-head .appt-heading{justify-content:center;margin:0}
+.appt-head .appt-heading::before,.appt-head .appt-heading::after{content:none}
+@media (max-width:600px){.appt-head .eyebrow::before,.appt-head .eyebrow::after{width:28px}}
