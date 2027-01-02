@@ -512,7 +512,7 @@ function fuh_install_starter_content() {
 	$fields = array(
 		'_fuh_role_label'  => 'Owner',
 		'_fuh_designation' => 'Consultant Gynecologist & IVF Specialist',
-		'_fuh_qualifications' => 'MBBS, FCPS (Gyn & Obs)',
+		'_fuh_qualifications' => 'MBBS, FCPS (Gyn & Obs), CHPE',
 		'_fuh_specialty'   => 'Gynecology & Obstetrics',
 		'_fuh_timings'     => 'Daily, 12:00 PM – 03:00 PM & 04:00 PM – 10:00 PM',
 		'_fuh_bookable'    => '1',
@@ -642,7 +642,7 @@ function fuh_upgrade_content_126() {
 		return;
 	}
 	$meta = array(
-		'dr-fareeha-umar' => array( '_fuh_role_label' => 'Owner', '_fuh_qualifications' => 'MBBS, FCPS (Gyn & Obs)', '_fuh_designation' => 'Consultant Gynecologist & IVF Specialist' ),
+		'dr-fareeha-umar' => array( '_fuh_role_label' => 'Owner', '_fuh_qualifications' => 'MBBS, FCPS (Gyn & Obs), CHPE', '_fuh_designation' => 'Consultant Gynecologist & IVF Specialist' ),
 		'dr-umar-farooq'  => array( '_fuh_role_label' => 'MD', '_fuh_qualifications' => 'MBBS, MD, MPH', '_fuh_designation' => 'Managing Director' ),
 	);
 	foreach ( $meta as $slug => $fields ) {
@@ -775,3 +775,28 @@ function fuh_upgrade_content_151() {
 	update_option( 'fuh_content_version', '1.5.1' );
 }
 add_action( 'admin_init', 'fuh_upgrade_content_151', 60 );
+
+/** One-time update (1.5.3): Dr. Fareeha Umar's qualifications now include CHPE (confirmed by Kamran, 2 Jan 2027). */
+function fuh_upgrade_content_153() {
+	if ( version_compare( get_option( 'fuh_content_version', '0' ), '1.5.3', '>=' ) ) {
+		return;
+	}
+	$doc = get_page_by_path( 'dr-fareeha-umar', OBJECT, 'fuh_doctor' );
+	if ( $doc ) {
+		$q = (string) get_post_meta( $doc->ID, '_fuh_qualifications', true );
+		if ( false === strpos( $q, 'CHPE' ) ) {
+			update_post_meta( $doc->ID, '_fuh_qualifications', wp_slash( '' === $q ? 'MBBS, FCPS (Gyn & Obs), CHPE' : $q . ', CHPE' ) );
+		}
+		foreach ( array( 'rank_math_description', '_fuh_seo_desc' ) as $key ) {
+			$v = (string) get_post_meta( $doc->ID, $key, true );
+			if ( $v && false !== strpos( $v, 'FCPS (Gyn & Obs)' ) && false === strpos( $v, 'CHPE' ) ) {
+				update_post_meta( $doc->ID, $key, wp_slash( str_replace( 'FCPS (Gyn & Obs)', 'FCPS (Gyn & Obs), CHPE', $v ) ) );
+			}
+		}
+		if ( false !== strpos( $doc->post_content, 'FCPS (Gyn &amp; Obs)' ) && false === strpos( $doc->post_content, 'CHPE' ) ) {
+			wp_update_post( array( 'ID' => $doc->ID, 'post_content' => str_replace( 'FCPS (Gyn &amp; Obs)', 'FCPS (Gyn &amp; Obs), CHPE', $doc->post_content ) ) );
+		}
+	}
+	update_option( 'fuh_content_version', '1.5.3' );
+}
+add_action( 'admin_init', 'fuh_upgrade_content_153', 70 );
