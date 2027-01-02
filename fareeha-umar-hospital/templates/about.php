@@ -24,7 +24,12 @@ while ( have_posts() ) :
 				<div class="side-card">
 					<h2><?php esc_html_e( 'At a glance', 'fuh' ); ?></h2>
 					<ul class="check-list">
-						<?php for ( $fuh_i = 1; $fuh_i <= 4; $fuh_i++ ) : ?>
+						<?php
+						for ( $fuh_i = 1; $fuh_i <= 4; $fuh_i++ ) :
+							if ( '' === trim( fuh_mod( "trust{$fuh_i}_title" ) ) ) {
+								continue;
+							}
+							?>
 						<li><?php echo fuh_icon( 'check', 18 ); // phpcs:ignore ?> <span><strong><?php echo esc_html( fuh_mod( "trust{$fuh_i}_title" ) ); ?></strong> – <?php echo esc_html( fuh_mod( "trust{$fuh_i}_text" ) ); ?></span></li>
 						<?php endfor; ?>
 					</ul>

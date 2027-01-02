@@ -15,7 +15,7 @@ if ( ! $fuh_lic ) {
 		<div class="achievement reveal">
 			<figure class="achievement-cert">
 				<a href="<?php echo esc_url( fuh_asset( 'images/phc-regular-licence.webp' ) ); ?>" target="_blank" rel="noopener">
-					<img src="<?php echo esc_url( fuh_asset( 'images/phc-regular-licence-560.webp' ) ); ?>" srcset="<?php echo esc_url( fuh_asset( 'images/phc-regular-licence-560.webp' ) ); ?> 560w, <?php echo esc_url( fuh_asset( 'images/phc-regular-licence.webp' ) ); ?> 1000w" sizes="(max-width: 768px) 80vw, 360px" width="560" height="848" loading="lazy" alt="<?php echo esc_attr( sprintf( /* translators: %s: licence number */ __( 'Punjab Healthcare Commission Regular License certificate, RL No. %s', 'fuh' ), $fuh_lic ) ); ?>">
+					<img src="<?php echo esc_url( fuh_asset( 'images/phc-regular-licence-560.webp' ) ); ?>" srcset="<?php echo esc_url( fuh_asset( 'images/phc-regular-licence-560.webp' ) ); ?> 560w, <?php echo esc_url( fuh_asset( 'images/phc-regular-licence.webp' ) ); ?> 1000w" sizes="(max-width: 768px) 80vw, 360px" width="560" height="848" loading="lazy" alt="<?php echo esc_attr( sprintf( /* translators: %s: licence number */ __( 'Punjab Healthcare Commission Regular License certificate, RL No. %s', 'fuh' ), preg_replace( '/^RL No\.?\s*/i', '', $fuh_lic ) ) ); ?>">
 				</a>
 				<figcaption><?php esc_html_e( 'Tap to view the full certificate', 'fuh' ); ?></figcaption>
 			</figure>

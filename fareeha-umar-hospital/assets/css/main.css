@@ -643,3 +643,8 @@ h1,h2,h3,h4,h5,h6{text-transform:capitalize}
 .appt-head .appt-heading{justify-content:center;margin:0}
 .appt-head .appt-heading::before,.appt-head .appt-heading::after{content:none}
 @media (max-width:600px){.appt-head .eyebrow::before,.appt-head .eyebrow::after{width:28px}}
+
+/* v1.4.7: About "At a glance" card, even padding on all sides */
+.split-media .side-card{padding:28px;margin:24px 0 0}
+.split-media .side-card h2{margin:0 0 16px}
+.split-media .side-card .check-list{margin:0;gap:14px}
